@@ -85,5 +85,20 @@ Hướng dẫn chi tiết: [HUONG-DAN.md](HUONG-DAN.md). Các phiên bản: [CHA
 ## Contributing / Đóng góp
 See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
+## Support / Ủng hộ
+If this tool saves you time, you can support the author by bank transfer:
+
+Nếu công cụ này giúp ích cho bạn, bạn có thể ủng hộ tác giả qua chuyển khoản:
+
+- **Bank Name:** Military Commercial Joint Stock Bank (MB Bank)
+- **Account Holder:** NGUYEN SY KHAI
+- **Account Number:** 999262002
+- **SWIFT Code:** MSCBVNVX
+- **Receiving Currency:** VND
+
+Note: If sending via Wise, please select VND as the receiving currency.
+
+Lưu ý: Nếu chuyển qua Wise, hãy chọn VND làm loại tiền nhận.
+
 ## License
 [MIT](LICENSE) © 2026 Nguyen Sy Khai
