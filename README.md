@@ -102,7 +102,7 @@ Lưu ý: Nếu chuyển qua Wise, hãy chọn VND làm loại tiền nhận.
 
 VietQR (scan with any Vietnamese banking app / quét bằng app ngân hàng Việt Nam):
 
-<img src=".github/vietqr.jpg" alt="VietQR NGUYEN SY KHAI 999262002" width="260">
+<img src=".github/vietqr.jpg" alt="VietQR NGUYEN SY KHAI 999262002" width="220">
 
 ## License
 [MIT](LICENSE) © 2026 Nguyen Sy Khai
