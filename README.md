@@ -83,7 +83,7 @@ Hướng dẫn chi tiết: [HUONG-DAN.md](HUONG-DAN.md). Các phiên bản: [CHA
 ---
 
 ## Contributing / Đóng góp
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## License
 [MIT](LICENSE) © 2026 Nguyen Sy Khai

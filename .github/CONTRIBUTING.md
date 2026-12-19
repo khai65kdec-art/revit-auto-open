@@ -19,4 +19,4 @@ Mở một [Issue](../../issues) và ghi / Open an [Issue](../../issues) with:
 4. Thử trên Revit thật trước khi gửi, ghi rõ phiên bản Revit đã thử. Không đưa file Revit, báo cáo hay dữ liệu dự án vào repo. / Test in a real Revit first and say which version. Don't commit Revit files, reports or project data.
 5. Cập nhật `CHANGELOG.md` nếu thay đổi ảnh hưởng tới người dùng. / Update `CHANGELOG.md` for user-facing changes.
 
-Gửi thay đổi nghĩa là bạn đồng ý phát hành nó theo [giấy phép MIT](LICENSE). / By contributing you agree to license your work under the [MIT License](LICENSE).
+Gửi thay đổi nghĩa là bạn đồng ý phát hành nó theo [giấy phép MIT](../LICENSE). / By contributing you agree to license your work under the [MIT License](../LICENSE).
