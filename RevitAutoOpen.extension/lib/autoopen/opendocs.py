@@ -6,7 +6,7 @@ Each Revit writes the project files it has open to
 when it starts and whenever a file is opened, closed or saved as.
 The schedule window reads all of them, ignoring Revit windows that are
 no longer running (PID gone, or reused by another program).
-Author: Nguyen Sy Khai (ARC)"""
+Author: Nguyen Sy Khai"""
 import os
 import json
 import datetime

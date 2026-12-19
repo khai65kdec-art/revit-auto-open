@@ -321,7 +321,7 @@ td.none { color: #6B6480; text-align: center; padding: 14px; }
 </ul>
 %(scope)s<br>
 Lịch chỉ chạy khi máy <b>Hibernate</b> hoặc <b>Sleep</b>. Shut down, Sign out, Restart = lịch không chạy (app sẽ mở bù khi bạn đăng nhập lại và ghi báo cáo).</div>
-<div class="foot">Revit Auto Open v%(ver)s · %(author)s (%(short)s)</div>
+<div class="foot">Revit Auto Open v%(ver)s · %(author)s</div>
 </body></html>""" % {
         "title": (u"Báo cáo lỡ lịch" if i.get("missed_only") else
                   u"Báo cáo Sync cuối ngày" if sync else u"Báo cáo tự mở file" +
@@ -338,7 +338,7 @@ Lịch chỉ chạy khi máy <b>Hibernate</b> hoặc <b>Sleep</b>. Shut down, Si
                   u"máy vẫn nghỉ (Hibernate / Sleep, không bao giờ Shut down trong trường hợp này)." if sync else
                   u"App không Sync, không sửa gì khác; chỉ xóa các dim bị lỗi như trên (trong bản local của bạn). "
                   u"Các cảnh báo (warning) khác trong mô hình không bị app xử lý."),
-        "ver": autoopen.VERSION, "author": autoopen.AUTHOR, "short": autoopen.AUTHOR_SHORT,
+        "ver": autoopen.VERSION, "author": autoopen.AUTHOR,
     }
 
 

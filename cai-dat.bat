@@ -1,6 +1,6 @@
 @echo off
 rem Revit Auto Open (pyRevit) - cai dat cho rieng ban, khong can quyen admin.
-rem Tac gia: Nguyen Sy Khai (ARC)
+rem Tac gia: Nguyen Sy Khai
 set "SRC=%~dp0RevitAutoOpen.extension"
 set "DST=%APPDATA%\pyRevit\Extensions\RevitAutoOpen.extension"
 if not exist "%SRC%\startup.py" (

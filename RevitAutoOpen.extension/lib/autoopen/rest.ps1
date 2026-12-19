@@ -1,7 +1,7 @@
 ﻿# Revit Auto Open - end of day: after the Sync, wait until Revit has fully closed
 # (panel with time waited + Cancel), close the other apps, count down 60 s (Cancel), then rest.
 # -DryRun: everything except the real Sleep / Shut down (for tests).
-# Author: Nguyen Sy Khai (ARC)
+# Author: Nguyen Sy Khai
 param([string]$Dir, [int]$RevitPid, [string]$Mode = 'Sleep', [int]$Seconds = 60, [int]$WaitMin = 15, [string]$Report = '', [switch]$SyncFailed, [switch]$DryRun, [switch]$CloseApps, [int[]]$OnlyPids = @(), [string]$ReportDir = '', [string[]]$BlockerNames = @('DesktopConnector.Applications.Tray'))
 $ErrorActionPreference = 'Continue'
 function Write-Log($m) {

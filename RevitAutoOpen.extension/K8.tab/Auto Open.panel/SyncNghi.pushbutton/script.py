@@ -2,7 +2,7 @@
 """Sync xong thì nghỉ máy: Sync with Central các file đang mở, đóng Revit,
 đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate / Sleep / Shut down."""
 __title__ = "Sync &\nSleep"
-__author__ = "Nguyen Sy Khai (ARC)"
+__author__ = "Nguyen Sy Khai"
 
 import autoopen  # first: loads the .NET assemblies the app needs
 from autoopen import storage, waketask, endofday, missed

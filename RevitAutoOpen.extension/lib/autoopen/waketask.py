@@ -295,7 +295,7 @@ def build_xml(trigger_xml, revit_exe, flag_value, delete_when_expired, nslots=1,
     return (
         '<?xml version="1.0" encoding="UTF-16"?>'
         '<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">'
-        '<RegistrationInfo><Author>Nguyen Sy Khai (ARC)</Author>'
+        '<RegistrationInfo><Author>Nguyen Sy Khai</Author>'
         '<Description>' + _esc(description) + '</Description>'
         '</RegistrationInfo>'
         '<Triggers>' + trigger_xml + '</Triggers>'

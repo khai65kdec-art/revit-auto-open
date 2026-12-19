@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Xem các lịch đã hẹn, xóa lịch, tắt tất cả, hoặc xem báo cáo / nhật ký."""
 __title__ = "Lịch\ncủa tôi"
-__author__ = "Nguyen Sy Khai (ARC)"
+__author__ = "Nguyen Sy Khai"
 
 import os
 
@@ -120,7 +120,7 @@ class ScheduleTable(forms.WPFWindow):
 
     def __init__(self, xaml):
         forms.WPFWindow.__init__(self, xaml)
-        self.tb_footer.Text = u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR + u" (" + autoopen.AUTHOR_SHORT + u")"
+        self.tb_footer.Text = u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR
         self.refresh()
 
     def refresh(self):

@@ -8,7 +8,6 @@ normal file). Personal use, Sleep only, no admin rights needed.
 APP_NAME = "Revit Auto Open"
 VERSION = "0.25"
 AUTHOR = "Nguyen Sy Khai"
-AUTHOR_SHORT = "ARC"
 
 # pyRevit's startup engine on Revit 2025+ (.NET 8/10) does not load every
 # .NET assembly by default; e.g. System.Diagnostics.Process lives in its own

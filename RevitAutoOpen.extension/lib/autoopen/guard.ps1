@@ -3,7 +3,7 @@
 #   "Security - Unsigned Add-In"            -> press Load Once (approved 11/12/2026)
 #   "Revit has experienced a fatal error"   -> press nothing, only note it for the report
 # Stops by itself: 2 min after every Revit logged "All done", when Revit is gone, or after -Minutes.
-# Author: Nguyen Sy Khai (ARC)
+# Author: Nguyen Sy Khai
 param([string]$Dir, [int]$Slots = 1, [int]$Minutes = 240, [string]$Proc = 'Revit', [string]$Sid = '', [switch]$SweepOnly, [string]$ReportDir = '')
 $ErrorActionPreference = 'Continue'
 if (-not $Dir) { $Dir = Split-Path -Parent $MyInvocation.MyCommand.Path }

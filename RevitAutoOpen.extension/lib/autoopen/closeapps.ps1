@@ -5,7 +5,7 @@
 # PC does NOT rest.
 # Dot-source it, then: Close-OtherApps -Log { param($m) ... } [-OnlyPids 1,2] [-ListOnly]
 # Returns @{ Closed = @(names); Left = @(@{Name; Why}) }
-# Author: Nguyen Sy Khai (ARC)
+# Author: Nguyen Sy Khai
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 if (-not ('RaoWin' -as [type]) -or -not ([RaoWin].GetMethod('IsIconic'))) {
 Add-Type -TypeDefinition @'

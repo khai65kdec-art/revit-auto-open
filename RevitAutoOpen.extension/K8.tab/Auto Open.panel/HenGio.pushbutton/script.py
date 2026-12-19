@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Hẹn giờ máy tự thức dậy và mở file đang mở này."""
 __title__ = "Hẹn giờ\nmở file này"
-__author__ = "Nguyen Sy Khai (ARC)"
+__author__ = "Nguyen Sy Khai"
 
 import os
 import datetime
@@ -31,7 +31,7 @@ class ScheduleWindow(forms.WPFWindow):
         forms.WPFWindow.__init__(self, xaml)
 
         self.header_sub.Text = u"Revit " + storage.revit_version() + u" · Tới công ty là file đã mở sẵn"
-        self.footer.Text = u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR + u" (" + autoopen.AUTHOR_SHORT + u")"
+        self.footer.Text = u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR
         self.inst_wanted = storage.instances(s) if len(self.models) > 1 else int(s.get("instances") or 1)
         self._refresh_models()
 

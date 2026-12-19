@@ -1,5 +1,5 @@
 # Revit Auto Open (bản pyRevit) – Hướng dẫn nhanh
-_v0.6 · Nguyen Sy Khai (ARC)_
+_v0.6 · Nguyen Sy Khai_
 
 Hôm nào cần vào việc sớm: hẹn giờ trước khi về, tối cho máy **Sleep**. Sáng máy tự thức, mở Revit và mở sẵn file. Tới nơi là làm luôn.
 

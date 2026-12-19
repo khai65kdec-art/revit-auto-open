@@ -1,5 +1,5 @@
 # Revit Auto Open (pyRevit) – Nhật ký phiên bản
-_Tác giả: Nguyen Sy Khai (ARC)_
+_Tác giả: Nguyen Sy Khai_
 
 ## v0.25 (18/12/2026)
 - Sync & Sleep / Shut down: cửa sổ Claude được thu nhỏ xuống taskbar (vẫn chạy ngầm), không bị đóng.

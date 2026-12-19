@@ -6,7 +6,7 @@ Approved by the person (11/12/2026): for "One or more dimension references
 are or have become invalid", write every dimension (ID, view, type) to the
 report, then choose 'Delete Dimension(s)'. Warning "hatch regions ... with
 unconnected boundaries" -> OK. Every other error is left alone.
-Author: Nguyen Sy Khai (ARC)"""
+Author: Nguyen Sy Khai"""
 import traceback
 
 from autoopen import storage, report

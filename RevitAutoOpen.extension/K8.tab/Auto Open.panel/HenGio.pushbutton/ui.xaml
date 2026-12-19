@@ -116,7 +116,7 @@
 
     <DockPanel Margin="12,8,12,6">
       <TextBlock x:Name="footer" DockPanel.Dock="Left" Foreground="#9A93AE" FontSize="11" VerticalAlignment="Center"
-                 Text="v0.7 · Nguyen Sy Khai (ARC)"/>
+                 Text="v0.7 · Nguyen Sy Khai"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button x:Name="bt_test" Content="Chạy thử sau 3 phút" Click="test_click"/>
         <Button x:Name="bt_save" Content="Lưu lịch" IsDefault="True" FontWeight="SemiBold" Click="save_click"/>

@@ -3,7 +3,7 @@
 
 If Revit was started by the wake task (env REVIT_AUTOOPEN_PY = 1 or test),
 keep the PC awake and open the scheduled model as soon as Revit is ready.
-Author: Nguyen Sy Khai (ARC)"""
+Author: Nguyen Sy Khai"""
 import datetime
 import traceback
 

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Kiểm tra máy có tự thức dậy từ Sleep bằng hẹn giờ được không."""
 __title__ = "Kiểm tra\nmáy"
-__author__ = "Nguyen Sy Khai (ARC)"
+__author__ = "Nguyen Sy Khai"
 
 import autoopen  # first: loads the .NET assemblies the app needs
 from autoopen import machine, waketask, storage
@@ -60,7 +60,7 @@ def main():
     s3, wt, text = report()
     options = ([u"Sửa giúp tôi"] if wt is False else []) + [u"Đêm qua máy làm gì?", u"Lần thức gần nhất", u"Đóng"]
     pick = forms.alert(text, title=TITLE, options=options,
-                       footer=u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR + u" (" + autoopen.AUTHOR_SHORT + u")")
+                       footer=u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR)
     if pick == u"Sửa giúp tôi":
         if machine.fix_wake_timers():
             forms.alert(u"Đã bật 'Allow wake timers'. Máy đã sẵn sàng.", title=TITLE)

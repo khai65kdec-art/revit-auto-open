@@ -5,7 +5,7 @@ and let the PC Sleep (or Shut down) after a 60-second countdown with Cancel.
 Inside Revit: sync (relinquish all, save local), report, then ask Revit to exit.
 Outside Revit: rest.ps1 waits until this Revit has closed, shows the countdown,
 then sleeps the PC. If any sync fails nothing else happens (Revit stays open).
-Author: Nguyen Sy Khai (ARC)"""
+Author: Nguyen Sy Khai"""
 import os
 import time
 import traceback

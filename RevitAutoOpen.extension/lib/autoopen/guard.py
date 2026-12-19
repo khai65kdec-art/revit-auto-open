@@ -4,7 +4,7 @@
 guard.ps1 (same folder) is started by the wake task next to Revit. It presses
 'Load Once' on "Security - Unsigned Add-In" and notes a Revit fatal error
 (without pressing anything). This module brings those notes into the report.
-Author: Nguyen Sy Khai (ARC)"""
+Author: Nguyen Sy Khai"""
 import io
 import os
 import datetime
