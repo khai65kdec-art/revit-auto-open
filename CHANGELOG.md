@@ -1,6 +1,11 @@
 # Revit Auto Open (pyRevit) – Nhật ký phiên bản
 _Tác giả: Nguyen Sy Khai_
 
+## v1.0 (19/12/2026)
+- Bản ổn định đầu tiên, phát hành trên GitHub. Tính năng giống v0.25: Set Timer, My Schedule, PC Check, Sync & Sleep.
+- Tab trên Revit đổi tên thành "Auto Open" (trước là "K8Lab"). Tên tác giả không còn "(ARC)".
+- Thêm README (tiếng Anh và tiếng Việt), CONTRIBUTING và giấy phép MIT.
+
 ## v0.25 (18/12/2026)
 - Sync & Sleep / Shut down: cửa sổ Claude được thu nhỏ xuống taskbar (vẫn chạy ngầm), không bị đóng.
 
