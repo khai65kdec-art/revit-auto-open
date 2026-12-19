@@ -12,7 +12,7 @@ from autoopen import storage, report
 
 _EXT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def _find_panel():
-    """The tab may be renamed (e.g. K8.tab): find 'Auto Open.panel' in any tab."""
+    """The tab may be renamed (e.g. a custom .tab): find 'Auto Open.panel' in any tab."""
     for d in os.listdir(_EXT):
         p = os.path.join(_EXT, d, "Auto Open.panel")
         if d.endswith(".tab") and os.path.isdir(p):

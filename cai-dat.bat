@@ -17,6 +17,6 @@ echo.
 echo Da cai xong vao: %DST%
 echo.
 echo Buoc tiep theo: mo Revit (hoac neu Revit dang mo: tab pyRevit ^> Reload).
-echo Se thay tab "Auto Open" voi 3 nut: Hen gio mo file nay, Lich cua toi, Kiem tra may.
+echo Se thay tab "Auto Open" voi 4 nut: Set Timer, My Schedule, PC Check, Sync & Sleep.
 echo.
 pause

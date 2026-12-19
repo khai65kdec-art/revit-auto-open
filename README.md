@@ -27,7 +27,7 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 ### Cài đặt
 1. Tải repo về (Code > Download ZIP) và giải nén.
 2. Bấm đúp **cai-dat.bat**. File này chép `RevitAutoOpen.extension` vào `%APPDATA%\pyRevit\Extensions`, không cần quyền admin.
-3. Mở Revit (nếu đang mở: tab pyRevit > Reload). Tab **K8Lab** sẽ có panel **Auto Open**.
+3. Mở Revit (nếu đang mở: tab pyRevit > Reload). Sẽ có tab **Auto Open** với 4 nút.
 4. Bấm **PC Check** một lần.
 
 Không chạy được cai-dat.bat: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
@@ -64,7 +64,7 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 ### Install
 1. Download the repo (Code > Download ZIP) and unzip it.
 2. Double-click **cai-dat.bat**. It copies `RevitAutoOpen.extension` to `%APPDATA%\pyRevit\Extensions`; no admin rights needed.
-3. Start Revit (or, if it is open: pyRevit tab > Reload). The **K8Lab** tab shows the **Auto Open** panel.
+3. Start Revit (or, if it is open: pyRevit tab > Reload). You will see the **Auto Open** tab with 4 buttons.
 4. Click **PC Check** once.
 
 If cai-dat.bat can't run: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
