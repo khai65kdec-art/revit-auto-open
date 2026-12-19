@@ -1,0 +1,14 @@
+# Báo cáo, bản xem trước, gói zip, PDF: có thể chứa thông tin dự án
+bao-cao/
+xem-truoc/
+*.zip
+*.pdf
+# Công cụ cá nhân, không thuộc app Auto Open
+RevitAutoOpen.extension/K8.tab/Blender.panel/
+RevitAutoOpen.extension/K8.tab/Xoay.panel/
+# Rác Python / Windows
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+*.bak*

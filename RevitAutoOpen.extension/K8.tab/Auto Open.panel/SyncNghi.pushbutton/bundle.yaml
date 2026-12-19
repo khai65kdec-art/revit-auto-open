@@ -1,0 +1,3 @@
+title: "Sync &\nSleep"
+tooltip: "Sync with Central các file đang mở (trả workset, lưu local), hẹn giờ tự mở lại các file đó, đóng Revit, đếm ngược 60 giây có nút Hủy, rồi cho máy Hibernate, Sleep hoặc Shut down. Sync lỗi: lưu bản local, Revit để nguyên, máy vẫn nghỉ."
+author: "Nguyen Sy Khai (ARC)"

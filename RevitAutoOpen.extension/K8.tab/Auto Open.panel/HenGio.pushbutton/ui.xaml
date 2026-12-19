@@ -1,0 +1,127 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Revit Auto Open - Hẹn giờ" Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontFamily="Segoe UI" FontSize="13" Background="#F6F4FB">
+  <Window.Resources>
+    <Style TargetType="Border" x:Key="Card">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12"/>
+      <Setter Property="Margin" Value="12,6,12,6"/>
+      <Setter Property="BorderBrush" Value="#E3DDF3"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="Margin" Value="6,0,0,0"/>
+    </Style>
+  </Window.Resources>
+  <StackPanel>
+    <Border Padding="16,12">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="#7B4FE0" Offset="0"/>
+          <GradientStop Color="#D475CE" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <StackPanel>
+        <TextBlock Text="Revit Auto Open" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock x:Name="header_sub" Text="Revit 20xx · Tới công ty là file đã mở sẵn" Foreground="White" Opacity="0.9"/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+      <StackPanel>
+        <DockPanel>
+          <TextBlock x:Name="count_text" DockPanel.Dock="Right" Text="1/4" Foreground="#6B6480" FontSize="11"/>
+          <TextBlock Text="File sẽ mở (tối đa 4, mở theo thứ tự từ trên xuống)" Foreground="#6B6480" FontSize="11"/>
+        </DockPanel>
+        <ListBox x:Name="lb_models" Height="92" Margin="0,4,0,0" BorderBrush="#E3DDF3"/>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <Button x:Name="bt_add_open" Content="Thêm các file đang mở" Margin="0" Click="add_open_click"/>
+          <Button x:Name="bt_up" Content="Lên" Click="up_click"/>
+          <Button x:Name="bt_remove" Content="Bỏ file đã chọn" Click="remove_click"/>
+        </StackPanel>
+        <TextBlock Text="Muốn thêm file khác: mở file đó trong Revit (cửa sổ nào cũng được, cùng phiên bản), rồi bấm 'Thêm các file đang mở'."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <StackPanel x:Name="panel_inst" Margin="0,8,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Cách mở" VerticalAlignment="Center" Width="60"/>
+            <ComboBox x:Name="cb_inst" Width="300" SelectionChanged="inst_changed"/>
+          </StackPanel>
+          <TextBlock x:Name="inst_note" Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="60,2,0,0"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+      <StackPanel>
+        <TextBlock Text="Khi nào" Foreground="#6B6480" FontSize="11" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="rb_once" Content="Chỉ một lần" IsChecked="True" Margin="0,0,16,0" Checked="mode_changed"/>
+          <RadioButton x:Name="rb_repeat" Content="Lặp lại hằng tuần" Checked="mode_changed"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+          <TextBlock Text="Giờ" VerticalAlignment="Center" Width="40"/>
+          <ComboBox x:Name="cb_hour" Width="60"/>
+          <TextBlock Text=":" VerticalAlignment="Center" Margin="4,0"/>
+          <ComboBox x:Name="cb_minute" Width="60"/>
+        </StackPanel>
+        <StackPanel x:Name="panel_once" Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Ngày" VerticalAlignment="Center" Width="40"/>
+          <DatePicker x:Name="dp_date" Width="160" SelectedDateFormat="Short"/>
+        </StackPanel>
+        <WrapPanel x:Name="panel_days" Margin="0,8,0,0" Visibility="Collapsed">
+          <CheckBox x:Name="d1" Content="T2" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d2" Content="T3" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d3" Content="T4" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d4" Content="T5" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d5" Content="T6" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d6" Content="T7" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d0" Content="CN"/>
+        </WrapPanel>
+        <TextBlock Text="Nên hẹn sớm hơn giờ tới công ty bằng thời gian mở file (ví dụ file mở 1 tiếng thì hẹn trước 1 tiếng)."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Border x:Name="card_local" Style="{StaticResource Card}">
+      <StackPanel>
+        <TextBlock Text="Bản local" Foreground="#6B6480" FontSize="11" Margin="0,0,0,4"/>
+        <CheckBox x:Name="cb_reuse" Content="Dùng lại bản local cũ + Reload Latest (nhanh hơn)" IsChecked="True"/>
+        <TextBlock Text="Bỏ chọn: tạo bản local mới (bản cũ được chuyển vào thư mục RevitAutoOpen_backup, không bị xóa)."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="20,2,0,6"/>
+        <DockPanel>
+          <Button x:Name="bt_browse" Content="Chọn..." DockPanel.Dock="Right" Click="browse_click"/>
+          <TextBox x:Name="tb_local" VerticalContentAlignment="Center"/>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+    <Border x:Name="card_note" Style="{StaticResource Card}" Visibility="Collapsed">
+      <TextBlock x:Name="note_text" TextWrapping="Wrap" Foreground="#6B6480"/>
+    </Border>
+
+    <Border Style="{StaticResource Card}" Background="#FDECEC" BorderBrush="#F2B8B5">
+      <StackPanel>
+        <TextBlock Text="⚠ Lịch CHỈ chạy khi máy đang Sleep" FontWeight="SemiBold" Foreground="#B3261E"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="Tối về: Lưu / Sync, đóng Revit, rồi Start > Power > Sleep. Cắm sạc nếu là laptop."/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="Shut down, Sign out, Restart, hoặc bấm nút nguồn trên thùng máy (nếu nút đó đang đặt là Shut down) thì máy KHÔNG tự bật được, lịch sẽ không chạy đúng giờ."/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#6B6480" FontSize="11"
+                   Text="Nếu lỡ giờ: khi bạn bật máy và đăng nhập, app tự mở bù các file và ghi báo cáo lý do lỡ. Nút 'Kiểm tra máy' cho biết nút nguồn đang đặt là gì."/>
+      </StackPanel>
+    </Border>
+
+    <DockPanel Margin="12,8,12,6">
+      <TextBlock x:Name="footer" DockPanel.Dock="Left" Foreground="#9A93AE" FontSize="11" VerticalAlignment="Center"
+                 Text="v0.7 · Nguyen Sy Khai (ARC)"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="bt_test" Content="Chạy thử sau 3 phút" Click="test_click"/>
+        <Button x:Name="bt_save" Content="Lưu lịch" IsDefault="True" FontWeight="SemiBold" Click="save_click"/>
+        <Button Content="Hủy" IsCancel="True"/>
+      </StackPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>
