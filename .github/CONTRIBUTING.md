@@ -3,7 +3,7 @@
 Cảm ơn bạn quan tâm tới Revit Auto Open! / Thanks for your interest in Revit Auto Open!
 
 ## Báo lỗi / Reporting bugs
-Mở một [Issue](../../issues) và ghi / Open an [Issue](../../issues) with:
+Mở một [Issue](https://github.com/khai65kdec-art/revit-auto-open/issues) và ghi / Open an [Issue](https://github.com/khai65kdec-art/revit-auto-open/issues) with:
 - Phiên bản Revit, pyRevit, Windows và phiên bản app (xem `CHANGELOG.md`). / Revit, pyRevit and Windows versions, and the app version.
 - Bạn đã làm gì, mong đợi gì, thực tế ra sao. / What you did, what you expected, what happened.
 - Nhật ký `%APPDATA%\RevitAutoOpen-pyRevit\<Revit version>\log.txt` và, nếu có, báo cáo PDF. / The log file above and, if any, the PDF report.
