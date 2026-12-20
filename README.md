@@ -6,23 +6,19 @@ pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen
 
 [English](#english) · [Tiếng Việt](#tiếng-việt)
 
-![Trước và sau khi dùng Revit Auto Open](.github/demo.gif)
+![Before and after](.github/demo.gif)
 
-*Trước: sáng tới mới mở file, ngồi chờ cả tiếng. Sau: máy tự thức dậy, mở sẵn từng file và tự xử lý các hộp thoại thường gặp.*
+## Quick install / Cài đặt nhanh
 
-## Cài đặt nhanh
+Requires Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit).
 
-Cần có Windows 10/11, Autodesk Revit 2022–2027 và [pyRevit](https://github.com/pyrevitlabs/pyRevit) đã cài sẵn (đây là bản chạy trên pyRevit).
+1. Download **Source code (zip)** from [Release v1.0](https://github.com/khai65kdec-art/revit-auto-open/releases/tag/v1.0) and unzip.
+2. Run **cai-dat.bat**. The files are unsigned: if SmartScreen blocks it, click **More info** > **Run anyway**.
+3. Start Revit, open the **Auto Open** tab, click **PC Check**.
 
-1. Vào trang [Release v1.0](https://github.com/khai65kdec-art/revit-auto-open/releases/tag/v1.0), tải **Source code (zip)** và giải nén.
-2. Bấm đúp **cai-dat.bat**. Các file của app chưa được ký số, nên Windows SmartScreen có thể hiện cảnh báo "Windows protected your PC". Khi đó bạn bấm **More info** rồi bấm **Run anyway**. File này chỉ chép extension vào `%APPDATA%\pyRevit\Extensions` và không cần quyền admin.
-3. Mở Revit (nếu Revit đang mở thì vào tab pyRevit và bấm Reload), vào tab **Auto Open** và bấm **PC Check** một lần để kiểm tra máy.
+Limits: works from Sleep/Hibernate only (after Shut down it catches up at sign-in), needs *Allow wake timers*, max 4 models per schedule.
 
-Giới hạn đã biết:
-- Lịch chỉ chạy đúng giờ khi máy đang Sleep hoặc Hibernate và bạn vẫn đăng nhập. Nếu máy bị Shut down, Sign out hoặc Restart, app sẽ mở bù khi bạn đăng nhập lại.
-- Máy phải bật *Allow wake timers*. Một số máy công ty bị IT khóa tùy chọn này, khi đó cần nhờ IT bật giúp.
-- Mỗi lịch mở tối đa 4 file, mỗi file trong một cửa sổ Revit riêng.
-- App chỉ tự bấm các hộp thoại đã biết. Hộp thoại lạ được để nguyên cho bạn tự xem và được ghi trong báo cáo PDF.
+Cần Revit 2022–2027 và pyRevit. Tải **Source code (zip)** ở Release v1.0, chạy **cai-dat.bat** (SmartScreen chặn thì bấm **More info** > **Run anyway**), mở Revit, tab **Auto Open** > **PC Check**.
 
 ---
 
