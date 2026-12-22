@@ -1,5 +1,5 @@
 # Revit Auto Open – Hướng dẫn nhanh
-_v1.0.1 · Nguyen Sy Khai_
+_v1.0.2 · Nguyen Sy Khai_
 
 Trước khi về, hẹn giờ rồi cho máy **Hibernate** hoặc **Sleep**. Tới giờ máy tự thức, mở Revit và mở sẵn file.
 
@@ -58,5 +58,4 @@ Hộp thoại khác app **không bấm**, để bạn tự xem, và được ghi
 - Lỡ giờ: trong vòng 12 tiếng, khi bạn đăng nhập hoặc mở khóa máy, app tự mở bù và ghi lý do vào báo cáo.
 
 ## Gỡ
-1. **My Schedule > Tắt tất cả** để xóa lịch.
-2. Bấm đúp **go-cai-dat.bat**.
+Bấm đúp **go-cai-dat.bat** (xóa hết lịch hẹn và extension).

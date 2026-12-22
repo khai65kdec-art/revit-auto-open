@@ -1,6 +1,6 @@
 # Revit Auto Open
 
-**Version 1.0.1** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
+**Version 1.0.2** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
 
 pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and your other apps, then Hibernate, Sleep or Shut down.
 
@@ -46,7 +46,7 @@ See [Quick install](#quick-install--cài-đặt-nhanh). **cai-dat.bat** copies `
 
 If cai-dat.bat can't run: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Uninstall: first click **My Schedule** > *Tắt tất cả* (turn off all) to remove the schedules, then double-click **go-cai-dat.bat**.
+Uninstall: double-click **go-cai-dat.bat** (removes all schedules and the extension).
 
 ### Usage
 1. Open the model, click **Set Timer** and pick a date and time (earlier than your arrival by the time the model takes to open).
@@ -81,7 +81,7 @@ Xem [Cài đặt nhanh](#quick-install--cài-đặt-nhanh). **cai-dat.bat** ché
 
 Không chạy được cai-dat.bat: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Gỡ: bấm **My Schedule** > *Tắt tất cả* trước để xóa lịch, rồi bấm đúp **go-cai-dat.bat**.
+Gỡ: bấm đúp **go-cai-dat.bat** (xóa hết lịch hẹn và extension).
 
 ### Cách dùng
 1. Mở file cần mở sẵn, bấm **Set Timer**, chọn ngày giờ (sớm hơn giờ bạn tới bằng thời gian mở file).

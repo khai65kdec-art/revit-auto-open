@@ -1,6 +1,9 @@
 # Revit Auto Open (pyRevit) – Nhật ký phiên bản
 _Tác giả: Nguyen Sy Khai_
 
+## v1.0.2 (22/12/2026)
+- Sửa lỗi: go-cai-dat.bat nay xóa hết lịch hẹn. Trước đây các lịch tạo từ v0.9 trở đi vẫn còn sau khi gỡ, máy vẫn tự thức và mở Revit.
+
 ## v1.0.1 (22/12/2026)
 - Sửa lỗi: chọn Shut down trong Sync & Sleep mà máy đang khóa màn hình (ví dụ máy công ty, TeamViewer tự khóa máy khi ngắt kết nối) thì Windows từ chối lệnh tắt (mã 1271) và máy vẫn bật. Nay app gửi lại lệnh tắt có ép (/f), chỉ trong trường hợp này và chỉ khi không còn Revit nào đang mở.
 - Thông báo "Máy KHÔNG tắt được" ghi rõ lý do thay vì "không rõ".
