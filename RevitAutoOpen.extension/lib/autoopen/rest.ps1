@@ -129,6 +129,25 @@ function Stop-Blockers([string[]]$Names) {
   }
 }
 
+# 22/12/2026 (approved): a locked PC (e.g. TeamViewer locks it when its session ends)
+# refuses a normal shutdown with code 1271. Only then send it again with /f, and only
+# if no Revit is running. Returns @{ Code; Why } (Why = known reason, or '').
+function Send-Shutdown([scriptblock]$Cmd = { & shutdown.exe @args }, [string]$RevitName = 'Revit') {
+  & $Cmd /s /t 0 | Out-Null
+  $code = $LASTEXITCODE
+  Write-Log ('End of day: shutdown command sent (code ' + $code + ').')
+  if ($code -ne 1271) { return @{ Code = $code; Why = '' } }
+  if (Get-Process -Name $RevitName -ErrorAction SilentlyContinue) {
+    Write-Log 'End of day: the PC is locked and another Revit is still open, so the shutdown is not forced.'
+    return @{ Code = $code; Why = 'máy đang khóa màn hình và còn một Revit khác đang mở (app không ép tắt để khỏi mất dữ liệu)' }
+  }
+  Write-Log 'End of day: the PC is locked (code 1271), sending the shutdown again with /f.'
+  & $Cmd /s /f /t 0 | Out-Null
+  $code = $LASTEXITCODE
+  Write-Log ('End of day: forced shutdown command sent (code ' + $code + ').')
+  return @{ Code = $code; Why = $(if ($code) { 'máy đang khóa màn hình, ép tắt cũng không được (mã ' + $code + ')' } else { '' }) }
+}
+
 # 4. Sleep / Shut down
 if ($DryRun -and $Mode -eq 'Shutdown' -and $BlockerNames -notcontains 'DesktopConnector.Applications.Tray') { Stop-Blockers -Names $BlockerNames }
 if ($DryRun) { Write-Log ('End of day: TEST, would ' + $Mode + ' now (not done)' + $(if ($SyncFailed) { ', then show ' + $Report } else { '' }) + '.'); exit 0 }
@@ -136,18 +155,18 @@ Write-Log ('End of day: ' + $Mode + ' now.')
 if ($Mode -eq 'Shutdown') {
   # 18/12/2026: Autodesk Desktop Connector refused the shutdown (17/12 19:35) and
   # Windows kept the PC on. Close only that app first (it starts again at the
-  # next start-up). Never force the shutdown itself.
+  # next start-up). Forced only when the PC is locked, see Send-Shutdown.
   Stop-Blockers -Names $BlockerNames
   $sent = Get-Date
-  & shutdown.exe /s /t 0
-  Write-Log ('End of day: shutdown command sent (code ' + $LASTEXITCODE + ').')
+  $res = Send-Shutdown
   # still here after 2 minutes = an app refused the shutdown: keep the PC on, say why
-  Start-Sleep -Seconds 120
+  # (Windows refused the command itself: no need to wait)
+  if ($res.Code -eq 0) { Start-Sleep -Seconds 120 }
   $who = @(Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Microsoft-Windows-Winsrv'; Id = 10001; StartTime = $sent } -ErrorAction SilentlyContinue |
            ForEach-Object { ($_.Message -replace '^.*veto the shutdown:\s*', '').Trim().TrimEnd('.') }) | Select-Object -Unique
-  $names = if ($who.Count) { $who -join ', ' } else { 'không rõ' }
+  $names = if ($res.Why) { $res.Why } elseif ($who.Count) { $who -join ', ' } elseif ($res.Code) { 'mã lỗi Windows ' + $res.Code } else { 'không rõ' }
   Write-Log ('End of day: the PC did NOT shut down; blocked by: ' + $names + '. The PC stays on.')
-  [void][Windows.Forms.MessageBox]::Show("Máy KHÔNG tắt được: Windows bị chặn bởi " + $names + ".`nMáy vẫn để bật. Hãy đóng app đó rồi tắt máy, hoặc dùng Hibernate.", 'Revit Auto Open')
+  [void][Windows.Forms.MessageBox]::Show("Máy KHÔNG tắt được: " + $names + ".`nMáy vẫn để bật. Hãy kiểm tra app còn mở rồi tắt máy, hoặc dùng Hibernate.", 'Revit Auto Open')
 } else {
   Add-Type -Name P -Namespace RaoPower -MemberDefinition '[DllImport("powrprof.dll")] public static extern bool SetSuspendState(bool hibernate, bool force, bool disableWake);'
   [void][RaoPower.P]::SetSuspendState(($Mode -eq 'Hibernate'), $false, $false)   # Hibernate or Sleep, wake timers still allowed

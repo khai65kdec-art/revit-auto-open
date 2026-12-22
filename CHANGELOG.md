@@ -1,6 +1,11 @@
 # Revit Auto Open (pyRevit) – Nhật ký phiên bản
 _Tác giả: Nguyen Sy Khai_
 
+## v1.0.1 (22/12/2026)
+- Sửa lỗi: chọn Shut down trong Sync & Sleep mà máy đang khóa màn hình (ví dụ máy công ty, TeamViewer tự khóa máy khi ngắt kết nối) thì Windows từ chối lệnh tắt (mã 1271) và máy vẫn bật. Nay app gửi lại lệnh tắt có ép (/f), chỉ trong trường hợp này và chỉ khi không còn Revit nào đang mở.
+- Thông báo "Máy KHÔNG tắt được" ghi rõ lý do thay vì "không rõ".
+- Viết lại README và HUONG-DAN cho đúng với app hiện tại.
+
 ## v1.0 (19/12/2026)
 - Bản ổn định đầu tiên, phát hành trên GitHub. Tính năng giống v0.25: Set Timer, My Schedule, PC Check, Sync & Sleep.
 - Tab trên Revit đổi tên thành "Auto Open" (trước là "K8Lab"). Tên tác giả không còn "(ARC)".
