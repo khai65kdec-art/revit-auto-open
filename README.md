@@ -1,8 +1,8 @@
 # Revit Auto Open
 
-**Version 1.0** · [Releases](../../releases)
+**Version 1.0.1** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
 
-pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and put the PC to rest for you.
+pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and your other apps, then Hibernate, Sleep or Shut down.
 
 [English](#english) · [Tiếng Việt](#tiếng-việt)
 
@@ -12,13 +12,13 @@ pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen
 
 Requires Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit).
 
-1. Download **Source code (zip)** from [Release v1.0](https://github.com/khai65kdec-art/revit-auto-open/releases/tag/v1.0) and unzip.
+1. Download the latest code ([zip](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip)) and unzip.
 2. Run **cai-dat.bat**. The files are unsigned: if SmartScreen blocks it, click **More info** > **Run anyway**.
-3. Start Revit, open the **Auto Open** tab, click **PC Check**.
+3. Start Revit (if it is open: pyRevit tab > Reload), open the **Auto Open** tab, click **PC Check**.
 
 Limits: works from Sleep/Hibernate only (after Shut down it catches up at sign-in), needs *Allow wake timers*, max 4 models per schedule.
 
-Cần Revit 2022–2027 và pyRevit. Tải **Source code (zip)** ở Release v1.0, chạy **cai-dat.bat** (SmartScreen chặn thì bấm **More info** > **Run anyway**), mở Revit, tab **Auto Open** > **PC Check**.
+Cần Revit 2022–2027 và pyRevit. Tải [file zip mới nhất](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), giải nén, chạy **cai-dat.bat** (SmartScreen chặn thì bấm **More info** > **Run anyway**), mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**.
 
 ---
 
@@ -30,9 +30,10 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - **Set Timer**: wake the PC (from Sleep or Hibernate) at a chosen time and open the models that are open now, in the same Revit version. One-time or weekly, any number of schedules, up to 4 models each, one Revit window per model.
 - **My Schedule**: list and delete schedules, view reports and logs.
 - **PC Check**: checks Sleep / Hibernate support and *Allow wake timers*, with a fix button that needs no admin rights.
-- **Sync & Sleep**: Sync with Central all open models, schedule them to reopen, close Revit, count down 60 seconds (with Cancel), then Hibernate, Sleep or Shut down.
+- **Sync & Sleep**: Sync with Central all open models, schedule them to reopen, close Revit and the other open apps (it presses Save if they ask), count down 60 seconds (with Cancel), then Hibernate, Sleep or Shut down. If an app cannot be closed, the PC stays on and a PDF report says why.
+- **Shut down on a locked PC** (new in 1.0.1): Windows refuses a normal shutdown while the screen is locked, for example on an office PC after a TeamViewer session ends. The app then forces it, but only if no Revit is still open.
 - Works with Revit Server / central files (reuses the local copy + Reload Latest), ACC / BIM 360 and normal files. Always opens all worksets.
-- Catch-up open when a schedule was missed, handles a few known dialogs (Communication Error, Unresolved References...) and writes a **PDF report** for each auto-open: which dialogs appeared, when, and what the app pressed.
+- Catch-up open when a schedule was missed (within 12 hours, when you sign in or unlock), handles a few known dialogs (Communication Error, Unresolved References...) and writes a **PDF report** for each auto-open: which dialogs appeared, when, and what the app pressed.
 
 ### Requirements
 - Windows 10/11.
@@ -41,14 +42,11 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - The PC must allow Sleep or Hibernate with *Allow wake timers* enabled (**PC Check** tells you).
 
 ### Install
-1. Download the repo (Code > Download ZIP) and unzip it.
-2. Double-click **cai-dat.bat**. It copies `RevitAutoOpen.extension` to `%APPDATA%\pyRevit\Extensions`; no admin rights needed.
-3. Start Revit (or, if it is open: pyRevit tab > Reload). You will see the **Auto Open** tab with 4 buttons.
-4. Click **PC Check** once.
+See [Quick install](#quick-install--cài-đặt-nhanh). **cai-dat.bat** copies `RevitAutoOpen.extension` to `%APPDATA%\pyRevit\Extensions`; no admin rights needed. To update, run the new **cai-dat.bat** the same way; your schedules are kept.
 
 If cai-dat.bat can't run: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Uninstall: double-click **go-cai-dat.bat** (removes schedules and the extension).
+Uninstall: first click **My Schedule** > *Tắt tất cả* (turn off all) to remove the schedules, then double-click **go-cai-dat.bat**.
 
 ### Usage
 1. Open the model, click **Set Timer** and pick a date and time (earlier than your arrival by the time the model takes to open).
@@ -67,9 +65,10 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - **Set Timer (Hẹn giờ)**: hẹn giờ máy tự thức (từ Sleep hoặc Hibernate) và mở các file đang mở bằng đúng phiên bản Revit đó. Hẹn một lần hoặc lặp lại hằng tuần, nhiều lịch cùng lúc, tối đa 4 file mỗi lịch, mỗi file một cửa sổ Revit.
 - **My Schedule (Lịch của tôi)**: xem, xóa lịch, xem báo cáo và nhật ký.
 - **PC Check (Kiểm tra máy)**: kiểm tra máy có Sleep / Hibernate được và có cho phép *wake timers* không, có nút sửa giúp, không cần quyền admin.
-- **Sync & Sleep**: Sync with Central các file đang mở, hẹn giờ mở lại, đóng Revit, đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate, Sleep hoặc Shut down.
+- **Sync & Sleep**: Sync with Central các file đang mở, hẹn giờ mở lại, đóng Revit và các app khác đang mở (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate, Sleep hoặc Shut down. App nào không đóng được thì máy vẫn bật và có báo cáo PDF ghi lý do.
+- **Shut down khi máy đang khóa màn hình** (mới ở 1.0.1): Windows không cho tắt máy bình thường khi đang khóa, ví dụ máy công ty sau khi ngắt TeamViewer. App sẽ ép tắt, nhưng chỉ khi không còn Revit nào đang mở.
 - Hỗ trợ Revit Server / file central (dùng lại bản local + Reload Latest), ACC / BIM 360 và file thường. Luôn mở tất cả workset.
-- Mở bù khi máy lỡ giờ hẹn, tự xử lý một số hộp thoại đã biết (Communication Error, Unresolved References...) và ghi **báo cáo PDF** mỗi lần tự mở: hộp thoại nào đã hiện, lúc mấy giờ, app đã bấm gì.
+- Mở bù khi máy lỡ giờ hẹn (trong 12 tiếng, khi bạn đăng nhập hoặc mở khóa), tự xử lý một số hộp thoại đã biết (Communication Error, Unresolved References...) và ghi **báo cáo PDF** mỗi lần tự mở: hộp thoại nào đã hiện, lúc mấy giờ, app đã bấm gì.
 
 ### Yêu cầu
 - Windows 10/11.
@@ -78,14 +77,11 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - Máy cho phép Sleep hoặc Hibernate và bật *Allow wake timers* (nút **PC Check** sẽ kiểm tra).
 
 ### Cài đặt
-1. Tải repo về (Code > Download ZIP) và giải nén.
-2. Bấm đúp **cai-dat.bat**. File này chép `RevitAutoOpen.extension` vào `%APPDATA%\pyRevit\Extensions`, không cần quyền admin.
-3. Mở Revit (nếu đang mở: tab pyRevit > Reload). Sẽ có tab **Auto Open** với 4 nút.
-4. Bấm **PC Check** một lần.
+Xem [Cài đặt nhanh](#quick-install--cài-đặt-nhanh). **cai-dat.bat** chép `RevitAutoOpen.extension` vào `%APPDATA%\pyRevit\Extensions`, không cần quyền admin. Cập nhật bản mới cũng chạy **cai-dat.bat** như vậy, lịch đã hẹn vẫn giữ nguyên.
 
 Không chạy được cai-dat.bat: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Gỡ: bấm đúp **go-cai-dat.bat** (xóa lịch hẹn và extension).
+Gỡ: bấm **My Schedule** > *Tắt tất cả* trước để xóa lịch, rồi bấm đúp **go-cai-dat.bat**.
 
 ### Cách dùng
 1. Mở file cần mở sẵn, bấm **Set Timer**, chọn ngày giờ (sớm hơn giờ bạn tới bằng thời gian mở file).
