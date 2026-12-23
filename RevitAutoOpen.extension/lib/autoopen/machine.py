@@ -50,7 +50,7 @@ def last_wake():
         return str(ex)
 
 
-BUTTON_TEXT = {0: u"Không làm gì", 1: u"Sleep", 2: u"Hibernate", 3: u"Shut down", 4: u"Tắt màn hình"}
+BUTTON_TEXT = {0: u"Do nothing", 1: u"Sleep", 2: u"Hibernate", 3: u"Shut down", 4: u"Turn off the display"}
 
 
 def power_button_action():

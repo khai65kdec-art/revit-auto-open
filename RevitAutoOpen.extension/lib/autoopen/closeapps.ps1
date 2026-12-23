@@ -146,7 +146,7 @@ function Close-OtherApps {
   }
   foreach ($k in $byPid.Keys) {
     if (-not $hidden[$k] -and (Get-Process -Id $k -ErrorAction SilentlyContinue)) {
-      $why = if ($saveAs[$k]) { 'hỏi tên file để lưu (Save As), cần bạn tự lưu' } else { 'không đóng được sau ' + $WaitSec + ' giây' }
+      $why = if ($saveAs[$k]) { 'asks for a file name (Save As), please save it yourself' } else { 'did not close within ' + $WaitSec + ' seconds' }
       $res.Left += @{ Name = $byPid[$k].Name; Title = $byPid[$k].Title; Why = $why }
     } else { $res.Closed += $byPid[$k].Name }
   }

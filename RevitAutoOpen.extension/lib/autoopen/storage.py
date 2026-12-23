@@ -15,7 +15,7 @@ CENTRAL = "central"  # \\share\folder\model.rvt (workshared, file-based)
 CLOUD = "cloud"      # ACC / BIM 360
 FILE = "file"        # normal, non-workshared .rvt
 
-_VN_DAYS = [u"CN", u"T2", u"T3", u"T4", u"T5", u"T6", u"T7"]  # 0 = Sunday
+_DAYS = [u"Sun", u"Mon", u"Tue", u"Wed", u"Thu", u"Fri", u"Sat"]  # 0 = Sunday
 
 _version = None
 
@@ -268,7 +268,7 @@ def is_active(s):
 
 
 def is_shown(s, now=None):
-    """Shown in 'Lịch của tôi' (16/12/2026): weekly ones, and one-offs whose
+    """Shown in 'My Schedule' (16/12/2026): weekly ones, and one-offs whose
     time has not passed yet. Passed one-offs stay hidden in the background
     one more day for the catch-up, then prune() removes them."""
     if s.get("test_only"):
@@ -322,9 +322,9 @@ def once_at(s):
 
 
 def when_text(s):
-    """'06:45 ngày 09/12/2026 (một lần)' or '06:45 (T2, T3, T4)'."""
+    """'06:45 on 09/12/2026 (one time)' or '06:45 (Mon, Tue, Wed)'."""
     t = "%02d:%02d" % (s["hour"], s["minute"])
     if not s.get("repeat"):
-        return t + u" ngày " + once_at(s).strftime("%d/%m/%Y") + u" (một lần)"
+        return t + u" on " + once_at(s).strftime("%d/%m/%Y") + u" (one time)"
     days = sorted(s["days"], key=lambda d: 7 if d == 0 else d)
-    return t + u" (" + u", ".join(_VN_DAYS[d] for d in days) + u")"
+    return t + u" (" + u", ".join(_DAYS[d] for d in days) + u")"

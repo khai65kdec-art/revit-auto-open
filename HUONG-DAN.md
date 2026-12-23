@@ -1,5 +1,5 @@
 # Revit Auto Open – Quick guide
-_v1.1 · Nguyen Sy Khai_
+_v1.2 · Nguyen Sy Khai_
 
 [English](#english) · [Tiếng Việt](#tiếng-việt)
 
@@ -7,28 +7,26 @@ _v1.1 · Nguyen Sy Khai_
 
 Before you leave, set a timer and put the PC into **Hibernate** or **Sleep**. At the chosen time it wakes up, starts Revit and opens your files.
 
-The app's windows are in Vietnamese. This guide gives the Vietnamese label in brackets.
-
 ### Install (once, no admin rights)
 1. The PC must have **pyRevit**.
 2. Unzip, then double-click **cai-dat.bat**.
 3. Start Revit (if it is open: **pyRevit tab > Reload**). You get an **Auto Open** tab with 4 buttons: Set Timer, My Schedule, Sync & Sleep, PC Check.
-4. Click **PC Check**. *Allow wake timers* needs a ✔. If it is missing, click **Fix it for me** (*Sửa giúp tôi*). If the PC blocks it, ask IT to turn it on.
+4. Click **PC Check**. *Allow wake timers* needs a ✔. If it is missing, click **Fix it for me**. If the PC blocks it, ask IT to turn it on.
 
 > If cai-dat.bat can't run: pyRevit tab > Settings > **Custom Extension Directories** > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
 ### Set Timer
 1. Open the files you want (Revit Server, network drive, ACC / BIM 360 or normal files) in **the Revit version** you will use.
-2. Click **Set Timer**, choose *One time* (*Chỉ một lần*) or *Repeat weekly* (*Lặp lại hằng tuần*), then **Save** (*Lưu lịch*). Up to 4 files per schedule, one Revit window per file. You can set several schedules.
+2. Click **Set Timer**, choose *One time* or *Repeat weekly*, then **Save**. Up to 4 files per schedule, one Revit window per file. You can set several schedules.
 3. Set it earlier than your arrival by the time the file takes to open (1 hour to open: set it 1 hour earlier).
-4. The first time, click **Test run in 3 minutes** (*Chạy thử sau 3 phút*): close Revit, put the PC to Sleep and wait for it to wake up and open the file.
+4. The first time, click **Test run in 3 minutes**: close Revit, put the PC to Sleep and wait for it to wake up and open the file.
 
 ### End of the day: Sync & Sleep
 1. Choose the files to Sync / Save.
 2. Choose **Hibernate** (recommended), **Sleep** or **Shut down**. Schedules can't run after Shut down.
 3. Choose the date and time to reopen those files (this step is skipped if you choose Shut down).
 
-The app syncs, closes Revit, closes the other apps (it presses Save if they ask), counts down 60 seconds with a **Cancel** (*Hủy*) button, then the PC rests.
+The app syncs, closes Revit, closes the other apps (it presses Save if they ask), counts down 60 seconds with a **Cancel** button, then the PC rests.
 - **Sync failed**: the app saves the local copy and leaves Revit open. The PC still rests but does not shut down. The next time it wakes, the report opens so you can sync again.
 - **Another app can't be closed**: the PC stays on and the PDF report names the app.
 - **Shut down while the screen is locked**: the app forces the shutdown, unless another Revit is still open.
@@ -36,9 +34,9 @@ The app syncs, closes Revit, closes the other apps (it presses Save if they ask)
 If you don't use this button, sync, close Revit and put the PC into Hibernate / Sleep yourself. Keep a laptop plugged in.
 
 ### My Schedule (schedules and reports)
-- See your schedules, tick them and click **Delete selected** (*Xóa lịch đã chọn*), or **Turn all off** (*Tắt tất cả*).
-- **View reports** (*Xem báo cáo*): each auto-open writes one PDF to `Documents\Revit Auto Open - Bao cao`: which dialogs appeared, when, and what the app pressed.
-- **View log** (*Xem nhật ký*): the file `%APPDATA%\RevitAutoOpen-pyRevit\<Revit version>\log.txt`.
+- See your schedules, tick them and click **Delete selected**, or **Turn all off**.
+- **View reports**: each auto-open writes one PDF to `Documents\Revit Auto Open - Bao cao`: which dialogs appeared, when, and what the app pressed.
+- **View log**: the file `%APPDATA%\RevitAutoOpen-pyRevit\<Revit version>\log.txt`.
 
 ### Dialogs the app handles
 | Dialog | The app presses |
@@ -76,22 +74,22 @@ Trước khi về, hẹn giờ rồi cho máy **Hibernate** hoặc **Sleep**. T�
 1. Máy phải có **pyRevit**.
 2. Giải nén zip, bấm đúp **cai-dat.bat**.
 3. Mở Revit (nếu đang mở: tab **pyRevit > Reload**). Sẽ có tab **Auto Open** với 4 nút: Set Timer, My Schedule, Sync & Sleep, PC Check.
-4. Bấm **PC Check**. Cần dấu ✔ ở *Allow wake timers*; thiếu thì bấm **Sửa giúp tôi**, máy chặn thì nhờ IT bật.
+4. Bấm **PC Check**. Cần dấu ✔ ở *Allow wake timers*; thiếu thì bấm **Fix it for me**, máy chặn thì nhờ IT bật.
 
 > Nếu cai-dat.bat không chạy được: tab pyRevit > Settings > **Custom Extension Directories** > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
 ### Set Timer (hẹn giờ)
 1. Mở file cần mở sẵn (Revit Server, ổ mạng, ACC / BIM 360 hoặc file thường) bằng **đúng bản Revit** sẽ dùng.
-2. Bấm **Set Timer**, chọn *Chỉ một lần* hoặc *Lặp lại hằng tuần*, rồi **Lưu lịch**. Mỗi lịch tối đa 4 file, mỗi file một cửa sổ Revit. Hẹn được nhiều lịch.
+2. Bấm **Set Timer**, chọn *One time* (một lần) hoặc *Repeat weekly* (lặp lại hằng tuần), rồi **Save**. Mỗi lịch tối đa 4 file, mỗi file một cửa sổ Revit. Hẹn được nhiều lịch.
 3. Hẹn sớm hơn giờ tới bằng thời gian mở file (file mở 1 tiếng thì hẹn trước 1 tiếng).
-4. Lần đầu nên bấm **Chạy thử sau 3 phút**: đóng Revit, cho máy Sleep, đợi máy tự thức và mở file.
+4. Lần đầu nên bấm **Test run in 3 minutes**: đóng Revit, cho máy Sleep, đợi máy tự thức và mở file.
 
 ### Cuối ngày: Sync & Sleep
 1. Chọn file cần Sync / Lưu.
 2. Chọn **Hibernate** (nên chọn), **Sleep** hoặc **Shut down**. Shut down thì lịch hẹn không chạy được.
 3. Chọn ngày giờ mở lại các file đó (không có bước này nếu chọn Shut down).
 
-App Sync, đóng Revit, đóng các app khác (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây có nút **Hủy**, rồi máy nghỉ.
+App Sync, đóng Revit, đóng các app khác (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây có nút **Cancel**, rồi máy nghỉ.
 - **Sync lỗi**: app lưu bản local, để nguyên Revit, máy vẫn nghỉ nhưng không Shut down. Lần sau máy thức, báo cáo tự mở để bạn Sync lại.
 - **App khác không đóng được**: máy vẫn bật, báo cáo PDF ghi tên app.
 - **Shut down khi máy đang khóa màn hình**: app ép tắt, trừ khi còn một Revit khác đang mở.
@@ -99,9 +97,9 @@ App Sync, đóng Revit, đóng các app khác (app nào hỏi lưu thì bấm L�
 Không dùng nút này thì tự Sync, đóng Revit rồi cho máy Hibernate / Sleep. Laptop thì cắm sạc.
 
 ### My Schedule (lịch và báo cáo)
-- Xem lịch, tích ô rồi **Xóa lịch đã chọn**, hoặc **Tắt tất cả**.
-- **Xem báo cáo**: mỗi lần tự mở có 1 file PDF trong `Documents\Revit Auto Open - Bao cao`, ghi hộp thoại nào đã hiện, lúc mấy giờ, app đã bấm gì.
-- **Xem nhật ký**: file `%APPDATA%\RevitAutoOpen-pyRevit\<bản Revit>\log.txt`.
+- Xem lịch, tích ô rồi **Delete selected**, hoặc **Turn all off**.
+- **View reports** (xem báo cáo): mỗi lần tự mở có 1 file PDF trong `Documents\Revit Auto Open - Bao cao`, ghi hộp thoại nào đã hiện, lúc mấy giờ, app đã bấm gì.
+- **View log** (xem nhật ký): file `%APPDATA%\RevitAutoOpen-pyRevit\<bản Revit>\log.txt`.
 
 ### Hộp thoại app tự bấm
 | Hộp thoại | App bấm |

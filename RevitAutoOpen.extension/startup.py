@@ -23,7 +23,7 @@ def _run():
             f.write(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S") + " flag=" + str(flag) + "\n")
     except Exception:
         pass
-    # Tell the other Revit windows which files this Revit has open (for "Thêm các file đang mở").
+    # Tell the other Revit windows which files this Revit has open (for "Add open files").
     try:
         from pyrevit import HOST_APP
         from autoopen import opendocs

@@ -143,7 +143,7 @@ def latest_pdf():
 
 
 def latest_file():
-    """Newest report in the folder (PDF, else HTML), for the 'Xem báo cáo' button."""
+    """Newest report in the folder (PDF, else HTML), for the 'View reports' button."""
     try:
         d = folder()
         files = [os.path.join(d, f) for f in os.listdir(d) if f.startswith("BaoCao_")]
@@ -162,7 +162,7 @@ def _e(t):
     return (u"%s" % t).replace(u"&", u"&amp;").replace(u"<", u"&lt;").replace(u">", u"&gt;").replace(u"\n", u"<br>")
 
 
-_ACTION_TEXT = {AUTO: u"App tự bấm", LEFT: u"KHÔNG bấm – để bạn tự xử lý", INFO: u"Ghi nhận"}
+_ACTION_TEXT = {AUTO: u"App pressed", LEFT: u"NOT pressed – left for you", INFO: u"Noted"}
 
 
 def _late_block(i):
@@ -171,22 +171,22 @@ def _late_block(i):
         return u""
     due = a["due"]
     if i.get("missed_only"):
-        head = (u"Lịch hẹn lúc <b>" + due.strftime("%H:%M %d/%m/%Y") + u"</b> đã KHÔNG chạy, file chưa được mở.")
+        head = (u"The schedule for <b>" + due.strftime("%H:%M %d/%m/%Y") + u"</b> did NOT run, the files were not opened.")
     else:
-        head = (u"Lịch hẹn lúc <b>" + due.strftime("%H:%M %d/%m/%Y") + u"</b> không chạy đúng giờ. "
-                u"App <b>mở bù</b> lúc " + i["start"].strftime("%H:%M") + u" (sau khi bạn đăng nhập).")
+        head = (u"The schedule for <b>" + due.strftime("%H:%M %d/%m/%Y") + u"</b> did not run on time. "
+                u"The app opened the files late (<b>catch-up</b>) at " + i["start"].strftime("%H:%M") + u" (after you signed in).")
     # mark the planned time inside the timeline
     tl = [(t, _e(txt), False) for t, txt in a.get("timeline", [])]
-    tl.append((due, u"<b>Giờ hẹn mở file</b>", True))
+    tl.append((due, u"<b>Scheduled opening time</b>", True))
     tl.sort(key=lambda r: r[0])
     rows = u"".join(u"<tr%s><td>%s</td><td>%s</td></tr>" % (
         u" class='due'" if d else u"", t.strftime("%d/%m %H:%M:%S"), txt) for t, txt, d in tl)
     return (u"<div class='late'><div class='lh'>" + head + u"</div>"
-            u"<div><b>Nguyên nhân:</b> " + _e(a.get("cause") or u"?") + u"</div>"
-            u"<div><b>Cần làm:</b> " + _e(a.get("hint") or u"") + u"</div></div>"
-            u"<h3>Máy đã làm gì (nhật ký Windows)</h3>"
-            u"<table class='ev tl'><tr><th style='width:120px'>Lúc</th><th>Sự kiện</th></tr>" +
-            (rows or u"<tr><td colspan='2' class='none'>Không có sự kiện nào.</td></tr>") + u"</table>")
+            u"<div><b>Cause:</b> " + _e(a.get("cause") or u"?") + u"</div>"
+            u"<div><b>What to do:</b> " + _e(a.get("hint") or u"") + u"</div></div>"
+            u"<h3>What the PC did (Windows log)</h3>"
+            u"<table class='ev tl'><tr><th style='width:120px'>Time</th><th>Event</th></tr>" +
+            (rows or u"<tr><td colspan='2' class='none'>No events.</td></tr>") + u"</table>")
 
 
 def build_html():
@@ -202,18 +202,18 @@ def build_html():
     multi = n_files > 1
 
     sync = bool(i.get("sync"))
-    verb = u"Sync" if sync else u"Mở"
+    verb = u"Synced" if sync else u"Opened"
     if i.get("missed_only"):
-        status, scls = u"KHÔNG tự mở file: máy không thức đúng giờ", "bad"
+        status, scls = u"Files NOT opened: the PC did not wake on time", "bad"
     elif res is None:
-        status, scls = u"Đang %s… (%d/%d file xong)" % (u"sync" if sync else u"mở", len(results), n_files), "run"
+        status, scls = u"%s… (%d/%d files done)" % (u"Syncing" if sync else u"Opening", len(results), n_files), "run"
     elif res["ok"]:
-        status, scls = u"%s xong %d/%d file sau %s" % (verb, n_ok, n_files, res["duration"]), "ok"
+        status, scls = u"%s %d/%d files in %s" % (verb, n_ok, n_files, res["duration"]), "ok"
         if sync:
-            status += u". Revit đóng, máy nghỉ sau 60 giây đếm ngược"
+            status += u". Revit closes and the PC rests after a 60-second countdown"
     else:
-        status, scls = u"Có file KHÔNG %s được (%d/%d file OK, sau %s)" % (
-            u"sync" if sync else u"mở", n_ok, n_files, res["duration"]), "bad"
+        status, scls = u"Some files could NOT be %s (%d/%d files OK, in %s)" % (
+            u"synced" if sync else u"opened", n_ok, n_files, res["duration"]), "bad"
 
     # files table
     done = dict((r["name"], r) for r in results)
@@ -221,14 +221,14 @@ def build_html():
     for k, name in enumerate(i["models"]):
         r = done.get(name)
         if i.get("missed_only"):
-            st = u"<span class='bad'>Chưa mở</span>"
+            st = u"<span class='bad'>Not opened</span>"
         elif r is None:
-            st = u"Đang chờ / đang mở…"
+            st = u"Waiting / opening…"
         elif r["ok"]:
-            st = (u"<span class='good'>" + (r.get("done_text") or (u"Đã sync" if sync else u"Đã mở")) +
-                  u"</span> sau " + _e(r["duration"]))
+            st = (u"<span class='good'>" + (r.get("done_text") or (u"Synced" if sync else u"Opened")) +
+                  u"</span> in " + _e(r["duration"]))
         else:
-            st = u"<span class='bad'>Lỗi</span> sau " + _e(r["duration"]) + u"<div class='msg'>" + _e(r["error"] or u"") + u"</div>"
+            st = u"<span class='bad'>Failed</span> after " + _e(r["duration"]) + u"<div class='msg'>" + _e(r["error"] or u"") + u"</div>"
         frows.append(u"<tr><td>%d</td><td><b>%s</b><div class='msg'>%s</div></td><td>%s</td></tr>"
                      % (k + 1, _e(name), _e(i["paths"][k] if k < len(i["paths"]) else u""), st))
 
@@ -241,31 +241,31 @@ def build_html():
         rows.append(
             u"<tr class='%s'><td>%d</td><td>%s</td><td><b>%s</b>%s<div class='msg'>%s</div></td><td>%s</td></tr>"
             % (e["action"], k + 1, e["time"].strftime("%H:%M:%S"), _e(e["title"]), f,
-               _e(e["text"]).replace(u"\n", u"<br>") or u"<i>(không đọc được nội dung)</i>", act))
+               _e(e["text"]).replace(u"\n", u"<br>") or u"<i>(could not read the text)</i>", act))
     if not rows:
-        rows.append(u"<tr><td colspan='4' class='none'>Không có hộp thoại nào xuất hiện.</td></tr>")
+        rows.append(u"<tr><td colspan='4' class='none'>No dialogs appeared.</td></tr>")
 
     warn = u""
     if n_left:
-        warn = (u"<div class='alert'>Có <b>%d</b> hộp thoại app <b>không tự bấm</b> (không nằm trong danh sách an toàn). "
-                u"Hãy xem lại trong Revit trước khi làm tiếp.</div>" % n_left)
+        warn = (u"<div class='alert'>The app <b>did not press</b> <b>%d</b> dialog(s) (not on the safe list). "
+                u"Check them in Revit before you continue.</div>" % n_left)
     if res is not None and not res["ok"] and res.get("error"):
-        warn += u"<div class='alert'>Lỗi: " + _e(res["error"]) + u"</div>"
+        warn += u"<div class='alert'>Error: " + _e(res["error"]) + u"</div>"
 
     slot = i.get("slot") or (1, 1)
     sub = u"Revit Auto Open · " + i["start"].strftime("%d/%m/%Y %H:%M")
     if slot[1] > 1:
-        sub += u" · Revit %d/%d (mở song song)" % (slot[0], slot[1])
+        sub += u" · Revit %d/%d (side by side)" % (slot[0], slot[1])
 
     dialogs = u""
     if not i.get("missed_only"):
-        dialogs = ((u"<h3>Hộp thoại khi sync</h3>" if sync else u"<h3>Hộp thoại khi mở file</h3>") +
-                   u"<div class='sum'>Hộp thoại xuất hiện: <b>%d</b> · App tự bấm: <b>%d</b> · Để bạn xử lý: <b>%d</b></div>%s"
-                   u"<table class='ev'><tr><th style='width:24px'>#</th><th style='width:62px'>Giờ</th><th>Hộp thoại và nội dung</th>"
-                   u"<th style='width:30%%'>App đã làm gì</th></tr>%s</table>" % (len(events), n_auto, n_left, warn, u"\n".join(rows)))
+        dialogs = ((u"<h3>Dialogs during sync</h3>" if sync else u"<h3>Dialogs while opening</h3>") +
+                   u"<div class='sum'>Dialogs shown: <b>%d</b> · Pressed by the app: <b>%d</b> · Left for you: <b>%d</b></div>%s"
+                   u"<table class='ev'><tr><th style='width:24px'>#</th><th style='width:62px'>Time</th><th>Dialog and text</th>"
+                   u"<th style='width:30%%'>What the app did</th></tr>%s</table>" % (len(events), n_auto, n_left, warn, u"\n".join(rows)))
 
-    return u"""<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
-<title>Báo cáo tự mở file</title>
+    return u"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Auto-open report</title>
 <style>
 @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
 body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #222; margin: 0; }
@@ -298,34 +298,34 @@ td.none { color: #6B6480; text-align: center; padding: 14px; }
 %(late)s
 <table class="meta">
 <tr><td>Revit</td><td>%(revit)s</td></tr>
-<tr><td>Máy / người dùng</td><td>%(pc)s / %(user)s</td></tr>
-<tr><td>Bắt đầu</td><td>%(start)s</td></tr>
-<tr><td>Kết thúc</td><td>%(end)s</td></tr>
+<tr><td>PC / user</td><td>%(pc)s / %(user)s</td></tr>
+<tr><td>Started</td><td>%(start)s</td></tr>
+<tr><td>Finished</td><td>%(end)s</td></tr>
 </table>
 <h3>File</h3>
-<table class="ev"><tr><th style="width:24px">#</th><th>File</th><th style="width:34%%">Kết quả</th></tr>
+<table class="ev"><tr><th style="width:24px">#</th><th>File</th><th style="width:34%%">Result</th></tr>
 %(frows)s
 </table>
 %(dialogs)s
-<div class="rules"><b>App chỉ tự bấm những hộp thoại sau</b> (mọi hộp thoại khác đều để nguyên cho bạn):
+<div class="rules"><b>The app only presses these dialogs</b> (all others are left for you):
 <ul>
-<li>Communication Error – “You do not have sufficient privileges…”: bấm <b>Close</b> (lặp lại nhiều lần cũng đóng).</li>
-<li>Unresolved References (thiếu file link): chọn <b>Ignore and continue opening the project</b>.</li>
-<li>File DWG có kích thước lớn hơn 20 miles (33 km): bấm <b>Cancel</b> (bỏ qua file DWG đó).</li>
-<li>"One or more dimension references are or have become invalid": ghi lại từng dim (ID, view, kiểu) vào báo cáo, rồi chọn <b>Delete Dimension(s)</b>.</li>
-<li>Security – Unsigned Add-In (add-in chưa ký, ví dụ Model Compare): bấm <b>Load Once</b> (add-in vẫn chạy, lần sau Revit vẫn hỏi lại).</li>
-<li>Warning “hatch regions … unconnected boundaries” (DWG có hatch hở): bấm <b>OK</b>.</li>
-<li>Elements Lost on Import (DWG có phần không import được): bấm <b>Close</b>.</li>
-<li>Saved Changes Not Synchronized (file cloud có thay đổi chưa sync): chọn <b>Discard my changes and open the latest version of the model</b> (bỏ thay đổi chưa sync, mở bản mới nhất trên cloud).</li>
-<li>Revit bị lỗi nặng (fatal error): app <b>không bấm gì</b>, để bạn tự chọn có lưu file khôi phục hay không; báo cáo ghi lại.</li>
+<li>Communication Error – “You do not have sufficient privileges…”: presses <b>Close</b> (every time it comes back).</li>
+<li>Unresolved References (missing link files): chooses <b>Ignore and continue opening the project</b>.</li>
+<li>DWG file larger than 20 miles (33 km): presses <b>Cancel</b> (skips that DWG).</li>
+<li>"One or more dimension references are or have become invalid": records each dimension (ID, view, type) in the report, then chooses <b>Delete Dimension(s)</b>.</li>
+<li>Security – Unsigned Add-In (unsigned add-in, for example Model Compare): presses <b>Load Once</b> (the add-in still runs, Revit asks again next time).</li>
+<li>Warning “hatch regions … unconnected boundaries” (DWG with open hatches): presses <b>OK</b>.</li>
+<li>Elements Lost on Import (parts of a DWG could not be imported): presses <b>Close</b>.</li>
+<li>Saved Changes Not Synchronized (cloud file with unsynced changes): chooses <b>Discard my changes and open the latest version of the model</b> (drops the unsynced changes and opens the latest cloud version).</li>
+<li>Revit fatal error: the app <b>presses nothing</b>. You choose whether to save the recovery files. The error is recorded in the report.</li>
 </ul>
 %(scope)s<br>
-Lịch chỉ chạy khi máy <b>Hibernate</b> hoặc <b>Sleep</b>. Shut down, Sign out, Restart = lịch không chạy (app sẽ mở bù khi bạn đăng nhập lại và ghi báo cáo).</div>
+Schedules only run when the PC is in <b>Hibernate</b> or <b>Sleep</b>. After Shut down, Sign out or Restart they do not run (the app catches up when you sign in again and writes a report).</div>
 <div class="foot">Revit Auto Open v%(ver)s · %(author)s</div>
 </body></html>""" % {
-        "title": (u"Báo cáo lỡ lịch" if i.get("missed_only") else
-                  u"Báo cáo Sync cuối ngày" if sync else u"Báo cáo tự mở file" +
-                  (u" (chạy thử)" if i["test"] else u"") + (u" (mở bù)" if i.get("late") else u"")),
+        "title": (u"Missed schedule report" if i.get("missed_only") else
+                  u"End-of-day sync report" if sync else u"Auto-open report" +
+                  (u" (test run)" if i["test"] else u"") + (u" (catch-up)" if i.get("late") else u"")),
         "sub": _e(sub),
         "start": i["start"].strftime("%d/%m/%Y %H:%M:%S"),
         "end": res["end"].strftime("%d/%m/%Y %H:%M:%S") if res else u"–",
@@ -333,11 +333,11 @@ Lịch chỉ chạy khi máy <b>Hibernate</b> hoặc <b>Sleep</b>. Shut down, Si
         "late": _late_block(i),
         "revit": _e(i["revit"]), "pc": _e(i["pc"]), "user": _e(i["user"]),
         "frows": u"\n".join(frows), "dialogs": dialogs,
-        "scope": (u"Nút Sync &amp; Sleep chỉ Sync / Lưu các file bạn đã chọn (trả lại workset, lưu bản local), "
-                  u"không sửa gì khác. File nào Sync lỗi thì app lưu bản local của file đó, Revit để nguyên (không đóng), "
-                  u"máy vẫn nghỉ (Hibernate / Sleep, không bao giờ Shut down trong trường hợp này)." if sync else
-                  u"App không Sync, không sửa gì khác; chỉ xóa các dim bị lỗi như trên (trong bản local của bạn). "
-                  u"Các cảnh báo (warning) khác trong mô hình không bị app xử lý."),
+        "scope": (u"Sync &amp; Sleep only syncs / saves the files you chose (relinquishes worksets, saves the local copy) "
+                  u"and changes nothing else. If a file fails to sync, the app saves its local copy and leaves Revit open. "
+                  u"The PC still rests (Hibernate / Sleep, never Shut down in this case)." if sync else
+                  u"The app does not sync or change anything else. It only deletes the invalid dimensions listed above (in your local copy). "
+                  u"It does not touch any other warnings in the model."),
         "ver": autoopen.VERSION, "author": autoopen.AUTHOR,
     }
 

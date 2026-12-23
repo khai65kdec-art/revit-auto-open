@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Xem các lịch đã hẹn, xóa lịch, tắt tất cả, hoặc xem báo cáo / nhật ký."""
-__title__ = "Lịch\ncủa tôi"
+"""See the schedules, delete them, turn all off, or view reports / the log."""
+__title__ = "My\nSchedule"
 __author__ = "Nguyen Sy Khai"
 
 import os
@@ -10,13 +10,13 @@ from autoopen import storage, waketask, model, report
 
 from pyrevit import forms, script
 
-TITLE = "Revit Auto Open - Lịch của tôi"
+TITLE = "Revit Auto Open - My Schedule"
 
 
 def last_log_lines(n=5):
     p = storage.log_path()
     if not os.path.isfile(p):
-        return u"(chưa có)"
+        return u"(none yet)"
     import io
     with io.open(p, "r", encoding="utf-8-sig", errors="replace") as f:
         lines = [l.rstrip() for l in f.readlines() if l.strip()]
@@ -30,16 +30,16 @@ def schedules():
 
 def state_text(s):
     if storage.is_active(s) and waketask.exists(s["id"]):
-        return u"Đang bật" + (u"" if s.get("repeat") else u" · tự tắt sau khi chạy")
+        return u"On" + (u"" if s.get("repeat") else u" · turns off after it runs")
     if storage.is_active(s):
-        return u"Lỗi: không thấy lịch trong Windows, hãy xóa và hẹn lại"
+        return u"Error: not found in Windows, delete it and set it again"
     if s.get("enabled") is False and s.get("last_run_date"):
-        return u"Đã chạy xong"
-    return u"Đã tắt / đã qua"
+        return u"Finished"
+    return u"Off / passed"
 
 
 def short(s):
-    """'07:30 ngày 15/12/2026 (một lần) · Model_A, B' for the delete list."""
+    """'07:30 on 15/12/2026 (one time) · Model_A, B' for the delete list."""
     return storage.when_text(s) + u"  ·  " + storage.names_text(s)
 
 
@@ -48,28 +48,28 @@ def describe(i, s):
                        for m in storage.models(s))
     k = storage.instances(s)
     return (u"%d. %s\n" % (i + 1, storage.when_text(s)) + files + u"\n" +
-            (u"      Cách mở: %d Revit song song\n" % k if k > 1 else u"") +
-            u"      Trạng thái: " + state_text(s))
+            (u"      Opens in: %d Revit side by side\n" % k if k > 1 else u"") +
+            u"      Status: " + state_text(s))
 
 
 def delete_some(items):
     labels = [u"%d. %s" % (i + 1, short(s)) for i, s in enumerate(items)]
-    picked = forms.SelectFromList.show(labels, title=u"Chọn lịch muốn xóa", multiselect=True,
-                                       button_name=u"Xóa lịch đã chọn")
+    picked = forms.SelectFromList.show(labels, title=u"Choose schedules to delete", multiselect=True,
+                                       button_name=u"Delete selected")
     if not picked:
         return
     chosen = [s for s, l in zip(items, labels) if l in picked]
     if not chosen:
         return
-    if not forms.alert(u"Xóa %d lịch này?\n\n" % len(chosen) + u"\n".join(short(s) for s in chosen),
+    if not forms.alert(u"Delete %d schedule(s)?\n\n" % len(chosen) + u"\n".join(short(s) for s in chosen),
                        title=TITLE, yes=True, no=True):
         return
     for s in chosen:
         waketask.remove_schedule(s["id"])
-    forms.alert(u"Đã xóa %d lịch." % len(chosen), title=TITLE)
+    forms.alert(u"Deleted %d schedule(s)." % len(chosen), title=TITLE)
 
 
-WEEKDAYS = [u"T2", u"T3", u"T4", u"T5", u"T6", u"T7", u"CN"]  # Python weekday() order
+WEEKDAYS = [u"Mon", u"Tue", u"Wed", u"Thu", u"Fri", u"Sat", u"Sun"]  # Python weekday() order
 
 
 def clean_name(m):
@@ -87,35 +87,35 @@ def day_text(s):
         names = [WEEKDAYS[(d - 1) % 7] for d in sorted(days, key=lambda d: (d - 1) % 7)]
         txt = names[0] + u"–" + names[-1] if days == [1, 2, 3, 4, 5] else u", ".join(names)
         n = storage.next_due(s)
-        return txt + (u"\n(tới: %s %s)" % (WEEKDAYS[n.weekday()], n.strftime("%d/%m")) if n else u"")
+        return txt + (u"\n(next: %s %s)" % (WEEKDAYS[n.weekday()], n.strftime("%d/%m")) if n else u"")
     d = storage.once_at(s)
     return u"%s %s" % (WEEKDAYS[d.weekday()], d.strftime("%d/%m/%Y"))
 
 
 def row_state(s):
     if storage.is_active(s) and waketask.exists(s["id"]):
-        return u"Đang bật"
+        return u"On"
     if storage.is_active(s):
-        return u"Lỗi: không thấy trong Windows, hãy xóa và hẹn lại"
-    return u"Đã tắt"
+        return u"Error: not in Windows, delete and set again"
+    return u"Off"
 
 
 def summary(shown):
     nxt = [n for n in (storage.next_due(s) for s in shown) if n]
     if not shown:
-        return (u"Chưa có lịch nào sắp tới cho Revit " + storage.revit_version() +
-                u".\nMở file cần hẹn, rồi bấm 'Hẹn giờ mở file này' (hoặc dùng Sync & Sleep).")
-    txt = u"Lịch sắp tới: %d" % len(shown)
+        return (u"No upcoming schedules for Revit " + storage.revit_version() +
+                u".\nOpen a file, then click 'Set Timer' (or use Sync & Sleep).")
+    txt = u"Upcoming schedules: %d" % len(shown)
     if nxt:
         n = min(nxt)
-        txt += u"   ·   Lần mở tới: %s %s %s" % (n.strftime("%H:%M"), WEEKDAYS[n.weekday()], n.strftime("%d/%m"))
+        txt += u"   ·   Next opening: %s %s %s" % (n.strftime("%H:%M"), WEEKDAYS[n.weekday()], n.strftime("%d/%m"))
     else:
-        txt += u"   ·   Tất cả đang tắt"
+        txt += u"   ·   All off"
     return txt
 
 
 class ScheduleTable(forms.WPFWindow):
-    HEAD = [u"Chọn", u"Giờ", u"Ngày", u"File", u"Cách mở", u"Trạng thái"]
+    HEAD = [u"Tick", u"Time", u"Date", u"File", u"Opens in", u"Status"]
     WIDTHS = [48, 56, 120, 270, 70, 112]
 
     def __init__(self, xaml):
@@ -169,14 +169,14 @@ class ScheduleTable(forms.WPFWindow):
             cell(r, 4, text(u"%d Revit" % k))
             st = row_state(s)
             tb = text(st)
-            if st == u"Đang bật":
+            if st == u"On":
                 tb.Foreground = SolidColorBrush(Color.FromRgb(0x1B, 0x7F, 0x3B))
-            elif st.startswith(u"Lỗi"):
+            elif st.startswith(u"Error"):
                 tb.Foreground = SolidColorBrush(Color.FromRgb(0xB0, 0x00, 0x20))
             cell(r, 5, tb)
         if not self.shown:
             g.RowDefinitions.Add(RowDefinition())
-            cell(1, 0, text(u"(không có lịch nào sắp tới)"))
+            cell(1, 0, text(u"(no upcoming schedules)"))
             Grid.SetColumnSpan(g.Children[g.Children.Count - 1], 6)
         self.bt_off.IsEnabled = any(storage.is_active(s) for s in self.shown)
         self.check_changed(None, None)
@@ -187,11 +187,11 @@ class ScheduleTable(forms.WPFWindow):
     def check_changed(self, sender, e):
         n = len(self.chosen())
         self.bt_delete.IsEnabled = n > 0
-        self.bt_delete.Content = u"Xóa %d lịch đã chọn" % n if n else u"Xóa lịch đã chọn"
+        self.bt_delete.Content = u"Delete selected (%d)" % n if n else u"Delete selected"
 
     def delete_click(self, sender, e):
         chosen = self.chosen()
-        if not chosen or not forms.alert(u"Xóa %d lịch này?\n\n" % len(chosen) + u"\n".join(short(s) for s in chosen),
+        if not chosen or not forms.alert(u"Delete %d schedule(s)?\n\n" % len(chosen) + u"\n".join(short(s) for s in chosen),
                                          title=TITLE, yes=True, no=True):
             return
         for s in chosen:
@@ -200,7 +200,7 @@ class ScheduleTable(forms.WPFWindow):
 
     def off_click(self, sender, e):
         active = [s for s in self.shown if storage.is_active(s)]
-        if active and forms.alert(u"Tắt cả %d lịch đang bật? Máy sẽ không tự thức để mở file nữa." % len(active),
+        if active and forms.alert(u"Turn off all %d active schedule(s)? The PC will no longer wake up to open files." % len(active),
                                   title=TITLE, yes=True, no=True):
             for s in active:
                 waketask.turn_off(s)
@@ -209,7 +209,7 @@ class ScheduleTable(forms.WPFWindow):
     def report_click(self, sender, e):
         path = report.latest_file()
         if not path:
-            forms.alert(u"Chưa có báo cáo nào. Báo cáo được tạo sau mỗi lần app tự mở file.", title=TITLE)
+            forms.alert(u"No reports yet. A report is created each time the app opens files.", title=TITLE)
             return
         from System.Diagnostics import Process, ProcessStartInfo
         psi = ProcessStartInfo(path)

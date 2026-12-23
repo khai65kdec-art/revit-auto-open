@@ -44,7 +44,7 @@ def _sync_one(doc):
     opts.SetRelinquishOptions(RelinquishOptions(True))  # give back all worksets / elements
     opts.SaveLocalBefore = True
     opts.SaveLocalAfter = True
-    opts.Comment = "Revit Auto Open - Sync cuối ngày"
+    opts.Comment = "Revit Auto Open - End-of-day sync"
     doc.SynchronizeWithCentral(TransactWithCentralOptions(), opts)
 
 
@@ -89,19 +89,19 @@ def run(uiapp, items):
                     it["doc"].Save()
                 storage.log("  " + it["name"] + " OK in " + _elapsed(t1) + ".")
                 report.model_done(it["name"], True, _elapsed(t1),
-                                  done_text=u"Đã Sync, trả workset, lưu local" if it["workshared"] else u"Đã lưu")
+                                  done_text=u"Synced, worksets relinquished, local saved" if it["workshared"] else u"Saved")
             except Exception as ex:
                 err = type(ex).__name__ + ": " + str(ex)
                 storage.log("  " + it["name"] + " FAILED after " + _elapsed(t1) + ": " + err)
                 saved = save_local(it["doc"])
-                err += u" — " + (u"đã lưu bản local" if saved is True else u"KHÔNG lưu được bản local: " + saved)
+                err += u" — " + (u"local copy saved" if saved is True else u"local copy could NOT be saved: " + saved)
                 report.model_done(it["name"], False, _elapsed(t1), err)
                 errors.append(it["name"] + u": " + err)
         report.set_current(None)
         if errors:
             storage.log("End of day: %d file(s) failed; Revit stays open, the PC will Sleep." % len(errors))
-            report.finish(False, _elapsed(t0), u"Có file Sync lỗi: app đã lưu bản local, Revit để nguyên (không đóng), "
-                                              u"máy nghỉ sau 60 giây đếm ngược. Lần tới hãy Sync lại file lỗi.",
+            report.finish(False, _elapsed(t0), u"Some files failed to sync: the app saved their local copies and left Revit open. "
+                                              u"The PC rests after a 60-second countdown. Sync the failed files again next time.",
                           wait_pdf=True)
             return False, u"\n".join(errors)
         storage.log("End of day: all synced in " + _elapsed(t0) + ".")

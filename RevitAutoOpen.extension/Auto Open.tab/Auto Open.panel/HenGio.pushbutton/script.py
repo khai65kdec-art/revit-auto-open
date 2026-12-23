@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Hẹn giờ máy tự thức dậy và mở file đang mở này."""
-__title__ = "Hẹn giờ\nmở file này"
+"""Sets a time for the PC to wake up and open the files that are open now."""
+__title__ = "Set\nTimer"
 __author__ = "Nguyen Sy Khai"
 
 import os
@@ -30,7 +30,7 @@ class ScheduleWindow(forms.WPFWindow):
         self.ok = False
         forms.WPFWindow.__init__(self, xaml)
 
-        self.header_sub.Text = u"Revit " + storage.revit_version() + u" · Tới công ty là file đã mở sẵn"
+        self.header_sub.Text = u"Revit " + storage.revit_version() + u" · Your files are open when you arrive"
         self.footer.Text = u"v" + autoopen.VERSION + u" · " + autoopen.AUTHOR
         self.inst_wanted = storage.instances(s) if len(self.models) > 1 else int(s.get("instances") or 1)
         self._refresh_models()
@@ -69,7 +69,7 @@ class ScheduleWindow(forms.WPFWindow):
         self.bt_up.IsEnabled = n > 1
         self.panel_inst.Visibility = Visibility.Visible if n > 1 else Visibility.Collapsed
         # 15/12/2026: always one Revit per file (2nd file in the same Revit crashed Revit)
-        items = [u"%d Revit, mỗi Revit mở 1 file" % k for k in range(1, n + 1)]
+        items = [u"%d Revit, 1 file each" % k for k in range(1, n + 1)]
         was_ready = self.ready
         self.ready = False
         self.cb_inst.ItemsSource = items
@@ -81,8 +81,8 @@ class ScheduleWindow(forms.WPFWindow):
 
     def _update_inst_note(self):
         k = (self.cb_inst.SelectedIndex + 1) if self.cb_inst.SelectedIndex >= 0 else 1
-        self.inst_note.Text = (u"Mỗi file mở trong một cửa sổ Revit riêng (mở 2 file trong cùng một Revit làm Revit bị đóng). "
-                               u"Mỗi Revit dùng RAM riêng. Các Revit khởi động cách nhau 30 giây, mỗi Revit có báo cáo riêng.")
+        self.inst_note.Text = (u"Each file opens in its own Revit window (2 files in the same Revit made Revit close). "
+                               u"Each Revit uses its own RAM, starts 30 seconds after the previous one and has its own report.")
 
     def _update_local_card(self):
         workshared = any(m.get("kind") in (storage.SERVER, storage.CENTRAL) for m in self.models)
@@ -91,9 +91,9 @@ class ScheduleWindow(forms.WPFWindow):
             self.card_note.Visibility = Visibility.Collapsed
         else:
             self.card_note.Visibility = Visibility.Visible
-            self.note_text.Text = (u"File trên ACC / BIM 360: Revit tự lo bản local." if
+            self.note_text.Text = (u"ACC / BIM 360 files: Revit manages the local copy itself." if
                                    all(m.get("kind") == storage.CLOUD for m in self.models)
-                                   else u"Không có file Revit Server / central: mở thẳng, không cần bản local.")
+                                   else u"No Revit Server / central files: opened directly, no local copy needed.")
 
     def add_open_click(self, sender, e):
         if sender is not None:  # a real click: read the Revit windows again (files may have been opened since)
@@ -104,23 +104,23 @@ class ScheduleWindow(forms.WPFWindow):
         keys = [storage.model_key(m) for m in self.models]
         new = [m for m in self.open_entries if storage.model_key(m) not in keys]
         if not new:
-            forms.alert(u"Không có file đang mở nào khác để thêm.\nMở thêm file (ở cửa sổ Revit nào cũng được) rồi bấm lại.\n"
-                        u"Cửa sổ Revit mở trước khi cài bản mới: bấm pyRevit > Reload trong cửa sổ đó.",
+            forms.alert(u"No other open files to add.\nOpen a file (in any Revit window), then click again.\n"
+                        u"If a Revit window was opened before the update, click pyRevit > Reload in it.",
                         title="Revit Auto Open")
             return
         room = storage.MAX_MODELS - len(self.models)
         if room <= 0:
-            forms.alert(u"Đã đủ %d file. Bỏ bớt một file trước." % storage.MAX_MODELS, title="Revit Auto Open")
+            forms.alert(u"The list already has %d files. Remove one first." % storage.MAX_MODELS, title="Revit Auto Open")
             return
         self.models.extend(new[:room])
         self._refresh_models()
         if len(new) > room:
-            forms.alert(u"Chỉ thêm được %d file (tối đa %d)." % (room, storage.MAX_MODELS), title="Revit Auto Open")
+            forms.alert(u"Only %d file(s) added (maximum %d)." % (room, storage.MAX_MODELS), title="Revit Auto Open")
 
     def remove_click(self, sender, e):
         i = self.lb_models.SelectedIndex
         if i < 0:
-            forms.alert(u"Chọn một file trong danh sách trước.", title="Revit Auto Open")
+            forms.alert(u"Select a file in the list first.", title="Revit Auto Open")
             return
         if len(self.models) <= 1:
             return
@@ -180,16 +180,16 @@ class ScheduleWindow(forms.WPFWindow):
         s["instances"] = (self.cb_inst.SelectedIndex + 1) if len(self.models) > 1 and self.cb_inst.SelectedIndex >= 0 else 1
         if check_time:
             if s["repeat"] and not s["days"]:
-                forms.alert(u"Chọn ít nhất một ngày.", title="Revit Auto Open")
+                forms.alert(u"Choose at least one day.", title="Revit Auto Open")
                 return False
             if not s["repeat"] and storage.once_at(s) <= datetime.datetime.now():
-                forms.alert(u"Thời điểm " + storage.once_at(s).strftime("%H:%M %d/%m") +
-                            u" đã qua. Hãy chọn giờ hoặc ngày khác.", title="Revit Auto Open")
+                forms.alert(u"The time " + storage.once_at(s).strftime("%H:%M %d/%m") +
+                            u" has already passed. Choose another time or date.", title="Revit Auto Open")
                 return False
         return True
 
 
-NIGHT = u"Hibernate (nút nguồn) hoặc Sleep, hoặc nút Sync & Sleep.\nKHÔNG Shut down, KHÔNG Sign out, KHÔNG Restart (lịch sẽ không chạy đúng giờ)."
+NIGHT = u"use Hibernate or Sleep, or the Sync & Sleep button.\nDo NOT Shut down, Sign out or Restart (the schedule will not run on time)."
 
 
 def save_new(s, test=False):
@@ -223,8 +223,8 @@ def main():
     if doc is not None and not doc.IsFamilyDocument:
         current, problem = model.entry(doc)
     if current is None and not open_entries:
-        forms.alert(problem or u"Hãy mở file dự án bạn muốn hẹn giờ trước (ở cửa sổ Revit nào cũng được), "
-                               u"rồi bấm lại nút này.", title="Revit Auto Open")
+        forms.alert(problem or u"Open the project file you want to schedule first (in any Revit window), "
+                               u"then click this button again.", title="Revit Auto Open")
         return
     # v0.9: every save makes a NEW schedule (the others stay). Time and local
     # folder start from the last schedule made, files from this window.
@@ -250,23 +250,23 @@ def main():
     try:
         at = save_new(s, win.test_requested)
         if win.test_requested:
-            forms.alert(u"Đã hẹn chạy thử lúc " + at.strftime("%H:%M") + u".\n\n"
-                        u"Bây giờ:\n"
-                        u"1. Lưu / Sync bài đang làm, rồi đóng Revit.\n"
-                        u"2. " + NIGHT + u"\n"
-                        u"3. Đợi máy tự thức và mở file. Xem kết quả ở nút 'Lịch của tôi' > Xem báo cáo.",
-                        title="Revit Auto Open - chạy thử")
+            forms.alert(u"Test run set for " + at.strftime("%H:%M") + u".\n\n"
+                        u"Now:\n"
+                        u"1. Save / Sync your work, then close Revit.\n"
+                        u"2. To rest the PC, " + NIGHT + u"\n"
+                        u"3. Wait for the PC to wake up and open the file. See the result in 'My Schedule' > View reports.",
+                        title="Revit Auto Open - test run")
         else:
             n = len([x for x in storage.list_all() if storage.is_active(x)])
-            forms.alert(u"Đã lưu lịch lúc " + storage.when_text(s) + u":\n" + storage.names_text(s, u"\n") + u"\n" +
-                        (u"(Bạn đang có %d lịch. Xem / xóa ở nút 'Lịch của tôi'.)\n" % n if n > 1 else u"") +
-                        (u"(%d Revit chạy song song)\n" % storage.instances(s) if storage.instances(s) > 1 else u"") +
-                        (u"" if s["repeat"] else u"Lịch tự tắt sau khi mở file xong.\n") + u"\n" +
-                        u"Cuối ngày: Lưu / Sync, đóng Revit, rồi " + NIGHT,
+            forms.alert(u"Schedule saved for " + storage.when_text(s) + u":\n" + storage.names_text(s, u"\n") + u"\n" +
+                        (u"(You have %d schedules. See / delete them in 'My Schedule'.)\n" % n if n > 1 else u"") +
+                        (u"(%d Revit side by side)\n" % storage.instances(s) if storage.instances(s) > 1 else u"") +
+                        (u"" if s["repeat"] else u"The schedule turns itself off once the files are open.\n") + u"\n" +
+                        u"At the end of the day: Save / Sync, close Revit, then " + NIGHT,
                         title="Revit Auto Open")
     except Exception as ex:
         storage.log("Saving schedule failed: " + str(ex))
-        forms.alert(u"Không lưu được lịch:\n" + str(ex), title="Revit Auto Open")
+        forms.alert(u"Could not save the schedule:\n" + str(ex), title="Revit Auto Open")
 
 
 if __name__ == "__main__":

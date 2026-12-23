@@ -39,8 +39,8 @@ function Convert-LeftHtml([datetime]$Since, [datetime]$Before) {
       if ($h -match 'class="status run"' -and $h -notmatch 'class="closed"') {
         $when = $f.LastWriteTime.ToString('HH:mm dd/MM')
         $note = '<div class="closed" style="margin:12px 0;padding:12px 16px;border-radius:8px;background:#fdecea;color:#b3261e;font-weight:600">' +
-                'Revit đã bị đóng đột ngột (khoảng ' + $when + ') khi đang mở file. File nào ghi "Đang chờ / đang mở…" là CHƯA mở được: hãy mở lại bằng tay.</div>'
-        $h = $h.Replace('<div class="status run">Đang mở…', $note + '<div class="status bad">Revit bị đóng giữa chừng').Replace('<div class="status run">', $note + '<div class="status bad">')
+                'Revit was closed unexpectedly (around ' + $when + ') while opening files. Files marked "Waiting / opening…" did NOT open: please open them by hand.</div>'
+        $h = $h.Replace('<div class="status run">Opening…', $note + '<div class="status bad">Revit was closed while opening').Replace('<div class="status run">', $note + '<div class="status bad">')
         [IO.File]::WriteAllText($f.FullName, $h, (New-Object Text.UTF8Encoding $false))
       }
       if (-not $exe) { Write-Log ('Report: Edge/Chrome not found, kept HTML only: ' + $f.FullName); continue }

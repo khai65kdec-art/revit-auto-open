@@ -1,22 +1,22 @@
 @echo off
-rem Revit Auto Open (pyRevit) - cai dat cho rieng ban, khong can quyen admin.
-rem Tac gia: Nguyen Sy Khai
+rem Revit Auto Open (pyRevit) - installs for the current user only, no admin rights needed.
+rem Author: Nguyen Sy Khai
 set "SRC=%~dp0RevitAutoOpen.extension"
 set "DST=%APPDATA%\pyRevit\Extensions\RevitAutoOpen.extension"
 if not exist "%SRC%\startup.py" (
-  echo Khong thay thu muc RevitAutoOpen.extension canh file nay. Hay giai nen het file zip roi chay lai.
+  echo RevitAutoOpen.extension was not found next to this file. Unzip the whole zip file, then run this again.
   pause & exit /b 1
 )
 if not exist "%APPDATA%\pyRevit" (
-  echo Chua thay pyRevit tren may nay. Hay cai pyRevit truoc ^(hoac nho IT^).
+  echo pyRevit was not found on this PC. Install pyRevit first ^(or ask IT^).
   pause & exit /b 1
 )
 robocopy "%SRC%" "%DST%" /MIR /NFL /NDL /NJH /NJS /NP >nul
-if errorlevel 8 (echo Loi khi chep file. & pause & exit /b 1)
+if errorlevel 8 (echo Error while copying the files. & pause & exit /b 1)
 echo.
-echo Da cai xong vao: %DST%
+echo Installed in: %DST%
 echo.
-echo Buoc tiep theo: mo Revit (hoac neu Revit dang mo: tab pyRevit ^> Reload).
-echo Se thay tab "Auto Open" voi 4 nut: Set Timer, My Schedule, PC Check, Sync ^& Sleep.
+echo Next step: start Revit (or, if Revit is open: pyRevit tab ^> Reload).
+echo You will see an "Auto Open" tab with 4 buttons: Set Timer, My Schedule, PC Check, Sync ^& Sleep.
 echo.
 pause

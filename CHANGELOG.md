@@ -5,6 +5,10 @@ _Author: Nguyen Sy Khai_
 
 ## English
 
+### v1.2 (23 Dec 2026)
+- The whole app is now in English: windows, button tooltips, messages, PDF reports and the install / uninstall files. No feature changes.
+- Set Timer: the warning now says schedules run from Sleep or Hibernate (it only mentioned Sleep).
+
 ### v1.1 (23 Dec 2026)
 - New icons for the 4 buttons: single color, thin lines, simple. Separate versions for Revit's light and dark themes.
 
@@ -114,6 +118,10 @@ _Author: Nguyen Sy Khai_
 ---
 
 ## Tiếng Việt
+
+### v1.2 (23/12/2026)
+- Toàn bộ app chuyển sang tiếng Anh: cửa sổ, chú thích nút, thông báo, báo cáo PDF và file cài / gỡ. Tính năng không đổi.
+- Set Timer: dòng cảnh báo nay ghi lịch chạy được từ Sleep hoặc Hibernate (trước chỉ ghi Sleep).
 
 ### v1.1 (23/12/2026)
 - Icon mới cho 4 nút: một màu, nét mảnh, đơn giản. Có bản riêng cho nền sáng và nền tối của Revit.

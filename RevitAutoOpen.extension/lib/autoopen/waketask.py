@@ -151,8 +151,8 @@ def _create_catchup(s, name=None, ps1=None):
 def _create_once(s):
     at = storage.once_at(s)
     if at <= datetime.datetime.now():
-        raise ValueError(u"Thời điểm " + at.strftime("%H:%M %d/%m/%Y") +
-                         u" đã qua. Hãy chọn ngày giờ khác.")
+        raise ValueError(u"The time " + at.strftime("%H:%M %d/%m/%Y") +
+                         u" has already passed. Choose another date or time.")
     trigger = ("<TimeTrigger><StartBoundary>" + at.strftime(_FMT) + "</StartBoundary>"
                "<EndBoundary>" + (at + datetime.timedelta(hours=6)).strftime(_FMT) + "</EndBoundary>"
                "<Enabled>true</Enabled></TimeTrigger>")
@@ -162,7 +162,7 @@ def _create_once(s):
 
 def _create_weekly(s):
     if not s.get("days"):
-        raise ValueError(u"Chọn ít nhất một ngày.")
+        raise ValueError(u"Choose at least one day.")
     start = datetime.datetime.combine(datetime.date.today(), datetime.time(s["hour"], s["minute"]))
     days = "".join("<" + _DAY_NAMES[d] + " />" for d in sorted(s["days"]))
     trigger = ("<CalendarTrigger><StartBoundary>" + start.strftime(_FMT) + "</StartBoundary>"
@@ -325,7 +325,7 @@ def build_xml(trigger_xml, revit_exe, flag_value, delete_when_expired, nslots=1,
 
 def _register(name, trigger_xml, revit_exe, flag_value, delete_when_expired, nslots=1):
     if not revit_exe or not os.path.isfile(revit_exe):
-        raise ValueError(u"Không tìm thấy Revit.exe: " + (revit_exe or u"(trống)"))
+        raise ValueError(u"Revit.exe not found: " + (revit_exe or u"(empty)"))
     _register_xml(name, build_xml(trigger_xml, revit_exe, flag_value, delete_when_expired, nslots))
 
 
@@ -335,7 +335,7 @@ def _register_xml(name, xml):
     try:
         code, out = run_schtasks('/Create /TN "' + name + '" /XML "' + tmp + '" /F')
         if code != 0:
-            raise ValueError(u"Windows Task Scheduler không nhận lịch:\n" + out)
+            raise ValueError(u"Windows Task Scheduler did not accept the schedule:\n" + out)
         storage.log("Task '" + name + "' saved. " + out.strip())
     finally:
         try:

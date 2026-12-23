@@ -109,7 +109,7 @@ def report_fatal():
     storage.log("Report about the Revit fatal error at " + when.strftime(_FMT) + ".")
     report.begin(s, False, storage.models(s) if s else [])
     report.add(u"Revit", msg, report.LEFT, None, when=when)
-    report.finish(False, u"", u"Revit bị lỗi nặng (fatal error) lúc " + when.strftime("%H:%M %d/%m") +
-                  u" khi đang tự mở file, nên file chưa mở xong. App không bấm gì: bạn tự chọn có lưu "
-                  u"file khôi phục (recovery) hay không. Hãy mở lại file bằng tay.")
+    report.finish(False, u"", u"Revit had a fatal error at " + when.strftime("%H:%M %d/%m") +
+                  u" while auto-opening files, so they did not finish opening. The app pressed nothing: you choose whether to save "
+                  u"the recovery files. Please open the files again by hand.")
     return True

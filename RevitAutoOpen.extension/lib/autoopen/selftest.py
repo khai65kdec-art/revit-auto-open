@@ -182,7 +182,7 @@ def endofday_test(uiapp, folder):
     t_before = os.path.getmtime(l2)
     ok, err = endofday.run(uiapp, [it for it in endofday.candidates(app) if it["name"].startswith("EodFail")])
     assert not ok and err, err
-    assert u"đã lưu bản local" in err and not ui2.Document.IsModified and os.path.getmtime(l2) > t_before, err
+    assert u"local copy saved" in err and not ui2.Document.IsModified and os.path.getmtime(l2) > t_before, err
     storage.log("SELFTEST end of day: failed sync, local saved (" + err[:160] + ")")
     endofday.launch_rest(endofday.SHUTDOWN, 3, dry_run=True, failed=True)  # must turn into Hibernate, no wait
     time.sleep(8)
@@ -319,7 +319,7 @@ def run():
                 week = dict(storage.default_schedule(), repeat=True)
                 assert not storage.is_shown(past) and storage.is_shown(soon) and storage.is_shown(week)
                 assert g["clean_name"]({"display_name": u"Model_A (ACC / BIM 360) (ACC / BIM 360)"}) == u"Model_A"
-                assert g["day_text"](week).startswith(u"T2\u2013T6"), g["day_text"](week)
+                assert g["day_text"](week).startswith(u"Mon\u2013Fri"), g["day_text"](week)
                 w = g["ScheduleTable"](os.path.join(os.path.dirname(path), "ui.xaml"))
                 rows = w.tbl.RowDefinitions.Count
                 w.Show()
@@ -374,7 +374,7 @@ def _snap(win, png):
 
 
 def _buttons_multi():
-    """'Hẹn giờ' saved twice (07:30 and 13:00) keeps BOTH; 'Lịch của tôi' lists
+    """'Set Timer' saved twice (07:30 and 13:00) keeps BOTH; 'My Schedule' lists
     both as on; deleting one keeps the other. Far-future dates, removed after."""
     import datetime
     from autoopen import waketask
@@ -394,13 +394,13 @@ def _buttons_multi():
         assert made[0] != made[1]
         listed = [s for s in g2["schedules"]() if s["id"] in made]
         assert [s["hour"] for s in listed] == [7, 13], [s["hour"] for s in listed]
-        assert all(g2["state_text"](s).startswith(u"Đang bật") for s in listed)
+        assert all(g2["state_text"](s).startswith(u"On") for s in listed)
         txt = g2["describe"](0, listed[0])
         assert u"07:30" in txt and u"ST07.rvt" in txt, txt
         waketask.remove_schedule(made[0])
         left = [s["id"] for s in g2["schedules"]()]
         assert made[0] not in left and made[1] in left and waketask.exists(made[1])
-        # 'Tắt tất cả' path: turn off keeps it listed, task gone
+        # 'Turn all off' path: turn off keeps it listed, task gone
         s1 = storage.load(made[1])
         waketask.turn_off(s1)
         assert not waketask.exists(made[1]) and not storage.is_active(storage.load(made[1]))

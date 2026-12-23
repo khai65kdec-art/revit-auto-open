@@ -11,10 +11,10 @@ from autoopen import storage, waketask
 
 _IDS = (1, 12, 13, 27, 42, 107, 506, 507, 1074, 7001, 7002)
 
-_TARGET = {"4": u"Sleep", "5": u"Hibernate", "6": u"Hibernate (Fast Startup do Shut down)"}
-_BOOT = {"0": u"khởi động lạnh (sau Shut down / mất điện)",
-         "1": u"khởi động nhanh (Fast Startup, sau Shut down)",
-         "2": u"mở lại từ Hibernate"}
+_TARGET = {"4": u"Sleep", "5": u"Hibernate", "6": u"Hibernate (Fast Startup after Shut down)"}
+_BOOT = {"0": u"cold start (after Shut down / power loss)",
+         "1": u"fast start (Fast Startup, after Shut down)",
+         "2": u"resumed from Hibernate"}
 
 
 def _local(utc_text):
@@ -53,36 +53,36 @@ def read_events(hours):
 
 
 def describe(e):
-    """(kind, Vietnamese text) or None. kind: down / up / logoff / logon / info."""
+    """(kind, text) or None. kind: down / up / logoff / logon / info."""
     p, i, x = e["prov"], e["id"], e["xml"]
     if "Kernel-Power" in p and i == 42:
         ts = _data(x, "TargetState")
-        return ("sleep" if ts in ("4", "5") else "down"), u"Máy vào " + _TARGET.get(ts, u"trạng thái nghỉ (" + ts + u")")
+        return ("sleep" if ts in ("4", "5") else "down"), u"PC entered " + _TARGET.get(ts, u"rest state (" + ts + u")")
     if "Kernel-Power" in p and i == 107:
-        return "up", u"Máy thức dậy từ Sleep"
+        return "up", u"PC woke up from Sleep"
     if "Power-Troubleshooter" in p and i == 1:
         src = _data(x, "WakeSourceText")
-        return "up", u"Máy thức dậy" + (u" (đánh thức bởi: " + src + u")" if src else u"")
+        return "up", u"PC woke up" + (u" (woken by: " + src + u")" if src else u"")
     if "Kernel-Power" in p and i == 506:
-        return "sleep", u"Máy vào Modern Standby"
+        return "sleep", u"PC entered Modern Standby"
     if "Kernel-Power" in p and i == 507:
-        return "up", u"Máy ra khỏi Modern Standby"
+        return "up", u"PC left Modern Standby"
     if "Kernel-General" in p and i == 13:
-        return "down", u"Windows tắt (Shut down / Restart)"
+        return "down", u"Windows shut down (Shut down / Restart)"
     if "Kernel-General" in p and i == 12:
-        return "up", u"Windows khởi động"
+        return "up", u"Windows started"
     if "Kernel-Boot" in p and i == 27:
-        return "info", u"Kiểu khởi động: " + _BOOT.get(_data(x, "BootType"), _data(x, "BootType"))
+        return "info", u"Start type: " + _BOOT.get(_data(x, "BootType"), _data(x, "BootType"))
     if p == "User32" and i == 1074:
         what = _data(x, "param5") or u"shut down"
         who = _data(x, "param7")
         prog = _data(x, "param1")
-        return "down", (u"Lệnh " + what + u" từ " + (prog.split("\\")[-1] if prog else u"?") +
+        return "down", (u"Command: " + what + u" from " + (prog.split("\\")[-1] if prog else u"?") +
                         (u" (" + who + u")" if who else u""))
     if "Winlogon" in p and i == 7002:
-        return "logoff", u"Đăng xuất (Sign out)"
+        return "logoff", u"Signed out"
     if "Winlogon" in p and i == 7001:
-        return "logon", u"Đăng nhập"
+        return "logon", u"Signed in"
     return None
 
 
@@ -97,7 +97,7 @@ def analyze(due, now=None):
         events = read_events(hours)
     except Exception as ex:
         res["ok"] = False
-        res["cause"] = u"Không đọc được nhật ký Windows (" + str(ex) + u")."
+        res["cause"] = u"Could not read the Windows log (" + str(ex) + u")."
         return res
     rows = []
     for e in events:
@@ -124,25 +124,25 @@ def analyze(due, now=None):
 
     hhmm = lambda t: t.strftime("%H:%M %d/%m")
     if near:
-        res["cause"] = u"Máy ĐÃ thức đúng giờ (" + hhmm(near[0][0]) + u")."
-        res["hint"] = u"Lỗi nằm ở bước mở Revit/file, xem nhật ký app (nút 'Lịch của tôi' > Xem nhật ký)."
+        res["cause"] = u"The PC DID wake on time (" + hhmm(near[0][0]) + u")."
+        res["hint"] = u"The problem is in opening Revit or the file. See the app log ('My Schedule' button > View log)."
     elif logged_off:
-        res["cause"] = u"Bạn đã đăng xuất (Sign out) lúc " + hhmm(logged_off[0]) + u"."
-        res["hint"] = u"Lịch chỉ chạy khi bạn vẫn đăng nhập. Tối về cho máy Hibernate (nút nguồn) hoặc Sleep."
+        res["cause"] = u"You signed out at " + hhmm(logged_off[0]) + u"."
+        res["hint"] = u"Schedules only run while you are signed in. When you leave, put the PC into Hibernate (power button) or Sleep."
     elif last_down and last_down[1] == "down":
-        res["cause"] = u"Máy đã tắt hẳn lúc " + hhmm(last_down[0]) + u" (" + last_down[2] + u")."
-        res["hint"] = (u"Khi Shut down / Restart, Windows không tự bật lại được. "
-                       u"Tối về cho máy Hibernate (nút nguồn) hoặc Sleep. Kiểm tra nút nguồn trên thùng máy "
-                       u"(nút 'Kiểm tra máy').")
+        res["cause"] = u"The PC was shut down at " + hhmm(last_down[0]) + u" (" + last_down[2] + u")."
+        res["hint"] = (u"After Shut down / Restart, Windows cannot turn itself back on. "
+                       u"When you leave, put the PC into Hibernate (power button) or Sleep. Check what the PC's power button does "
+                       u"('PC Check' button).")
     elif last_down and last_down[1] == "sleep":
-        res["cause"] = u"Máy nghỉ (" + last_down[2].replace(u"Máy vào ", u"") + u") lúc " + hhmm(last_down[0]) + u" nhưng KHÔNG tự thức lúc " + due.strftime("%H:%M") + u"."
+        res["cause"] = u"The PC was resting (" + last_down[2].replace(u"PC entered ", u"") + u") from " + hhmm(last_down[0]) + u" but did NOT wake at " + due.strftime("%H:%M") + u"."
         later = [r for r in rows if r[0] > due and r[1] == "up"]
         if later:
-            res["cause"] += u" Máy thức lúc " + hhmm(later[0][0]) + u" (không phải do lịch)."
-        res["hint"] = (u"Có thể 'Allow wake timers' đang tắt hoặc lịch đã bị xóa. Bấm nút 'Kiểm tra máy'.")
+            res["cause"] += u" It woke at " + hhmm(later[0][0]) + u" (not because of the schedule)."
+        res["hint"] = (u"'Allow wake timers' may be off, or the schedule was deleted. Click 'PC Check'.")
     else:
-        res["cause"] = u"Không thấy máy Sleep / Hibernate hay tắt trước giờ hẹn."
-        res["hint"] = u"Có thể máy vẫn bật nhưng lịch không chạy. Bấm 'Kiểm tra máy' và 'Lịch của tôi' để xem."
+        res["cause"] = u"No Sleep / Hibernate or shutdown was found before the scheduled time."
+        res["hint"] = u"The PC may have been on without the schedule running. Check 'PC Check' and 'My Schedule'."
     return res
 
 

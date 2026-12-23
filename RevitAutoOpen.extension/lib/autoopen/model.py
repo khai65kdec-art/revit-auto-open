@@ -24,14 +24,14 @@ def describe(doc, s):
     if doc.IsWorkshared:
         central = ModelPathUtils.ConvertModelPathToUserVisiblePath(doc.GetWorksharingCentralModelPath())
         if not central:
-            return u"Không tìm thấy đường dẫn file central của mô hình này."
+            return u"Could not find the central file path of this model."
         s["kind"] = storage.SERVER if central.upper().startswith("RSN://") else storage.CENTRAL
         s["path"] = central
         s["display_name"] = central.replace("/", "\\").split("\\")[-1]
         return None
 
     if not doc.PathName:
-        return u"File này chưa được lưu. Hãy lưu file trước rồi hẹn giờ."
+        return u"This file has not been saved yet. Save it first, then set the timer."
     s["kind"] = storage.FILE
     s["path"] = doc.PathName
     s["display_name"] = os.path.basename(doc.PathName)
@@ -41,9 +41,9 @@ def describe(doc, s):
 def kind_text(kind):
     return {
         storage.SERVER: u"Revit Server",
-        storage.CENTRAL: u"File central (ổ mạng)",
+        storage.CENTRAL: u"Central file (network drive)",
         storage.CLOUD: u"ACC / BIM 360",
-        storage.FILE: u"File thường",
+        storage.FILE: u"Normal file",
     }.get(kind, u"?")
 
 

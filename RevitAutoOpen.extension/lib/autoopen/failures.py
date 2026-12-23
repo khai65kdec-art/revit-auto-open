@@ -13,7 +13,7 @@ from autoopen import storage, report
 
 DIM_TEXT = "dimension references are or have become invalid"
 TITLE = u"One or more dimension references are or have become invalid"
-BUTTON = u"Expand, ghi lại dim, rồi Delete Dimension(s)"
+BUTTON = u"Expand, record the dimensions, then Delete Dimension(s)"
 
 _state = {"handler": None, "app": None}
 
@@ -79,7 +79,7 @@ def handle(failures_accessor):
             continue
         ids = list(fm.GetFailingElementIds())
         lines = [_describe(doc, i) for i in ids]
-        text = (u"Đã xóa %d dim:\n" % len(ids)) + u"\n".join(lines)
+        text = (u"Deleted %d dimension(s):\n" % len(ids)) + u"\n".join(lines)
         if fm.HasResolutionOfType(FailureResolutionType.DeleteElements):
             fm.SetCurrentResolutionType(FailureResolutionType.DeleteElements)
             failures_accessor.ResolveFailure(fm)
@@ -88,7 +88,7 @@ def handle(failures_accessor):
             done = True
         else:
             storage.log("Dimension error without 'Delete' choice, left for the person.")
-            report.add(TITLE, u"Không có lựa chọn Delete Dimension(s), để bạn xử lý.\n" + u"\n".join(lines),
+            report.add(TITLE, u"There was no Delete Dimension(s) option, left for you.\n" + u"\n".join(lines),
                        report.LEFT, None)
     return done
 

@@ -1,6 +1,6 @@
 # Revit Auto Open
 
-**Version 1.1** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
+**Version 1.2** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
 
 pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and your other apps, then Hibernate, Sleep or Shut down.
 

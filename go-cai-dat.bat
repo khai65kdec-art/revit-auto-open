@@ -1,15 +1,15 @@
 @echo off
-rem Go Revit Auto Open (pyRevit): xoa moi lich hen gio va thu muc extension.
-rem Ten lich: "RevitAutoOpen pyRevit 2026 #1214-193512", co the them " (test)" hoac " (mo bu)".
+rem Uninstalls Revit Auto Open (pyRevit): removes every schedule and the extension folder.
+rem Task names: "RevitAutoOpen pyRevit 2026 #1214-193512", maybe followed by " (test)" or " (mo bu)" (catch-up).
 set "TASKS=RevitAutoOpen pyRevit "
 set "LEFT="
 for /f %%N in ('powershell -NoProfile -NonInteractive -Command "$f = { @(Get-ScheduledTask -ErrorAction SilentlyContinue | Where-Object { $_.TaskName.StartsWith($env:TASKS) }) }; & $f | Unregister-ScheduledTask -Confirm:$false -ErrorAction SilentlyContinue; (& $f).Count"') do set "LEFT=%%N"
 rmdir /S /Q "%APPDATA%\pyRevit\Extensions\RevitAutoOpen.extension" 2>nul
 if "%LEFT%"=="0" (
-  echo Da go xong, da xoa het lich hen. Neu Revit dang mo: tab pyRevit ^> Reload.
+  echo Uninstalled, all schedules removed. If Revit is open: pyRevit tab ^> Reload.
 ) else (
-  echo Da go extension, nhung CHUA xoa het lich hen.
-  echo Mo Task Scheduler va xoa tay cac tac vu ten bat dau bang "%TASKS%".
+  echo The extension is removed, but some schedules could NOT be removed.
+  echo Open Task Scheduler and delete the tasks whose names start with "%TASKS%".
 )
-echo ^(Nhat ky va lich cu van giu o "%APPDATA%\RevitAutoOpen-pyRevit", xoa tay neu muon.^)
+echo ^(The log and old schedule files stay in "%APPDATA%\RevitAutoOpen-pyRevit", delete them yourself if you want.^)
 pause
