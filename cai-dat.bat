@@ -17,6 +17,6 @@ echo.
 echo Installed in: %DST%
 echo.
 echo Next step: start Revit (or, if Revit is open: pyRevit tab ^> Reload).
-echo You will see an "Auto Open" tab with 5 buttons: Set Timer, My Schedule, Sync ^& Sleep, PC Check, Check for Updates.
+echo You will see an "Auto Open" tab with 5 buttons: Set Timer, My Schedule, Sync ^& Sleep, PC Check, Updates.
 echo.
 pause

@@ -6,7 +6,7 @@ _Author: Nguyen Sy Khai_
 ## English
 
 ### v1.3 (23 Dec 2026)
-- New button **Check for Updates**: compares your version with the latest GitHub release, then downloads, installs and reloads pyRevit in one go. Revit and your models stay open.
+- New button **Updates**: compares your version with the latest GitHub release, then downloads, installs and reloads pyRevit in one go. Revit and your models stay open.
 - The update backs up the old files first and puts them back if something fails. Schedules, a renamed tab and your own extra buttons or panels are not touched.
 
 ### v1.2 (23 Dec 2026)
@@ -124,7 +124,7 @@ _Author: Nguyen Sy Khai_
 ## Tiếng Việt
 
 ### v1.3 (23/12/2026)
-- Nút mới **Check for Updates**: so bản đang cài với bản phát hành mới nhất trên GitHub, rồi tải, cài và Reload pyRevit trong một lần. Revit và model vẫn mở.
+- Nút mới **Updates**: so bản đang cài với bản phát hành mới nhất trên GitHub, rồi tải, cài và Reload pyRevit trong một lần. Revit và model vẫn mở.
 - Trước khi cập nhật app sao lưu file cũ, có lỗi thì trả lại như cũ. Lịch hẹn, tab đã đổi tên và các nút, panel riêng của bạn không bị đụng tới.
 
 ### v1.2 (23/12/2026)

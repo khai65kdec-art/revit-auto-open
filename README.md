@@ -30,7 +30,7 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - **Set Timer**: wake the PC (from Sleep or Hibernate) at a chosen time and open the models that are open now, in the same Revit version. One-time or weekly, any number of schedules, up to 4 models each, one Revit window per model.
 - **My Schedule**: list and delete schedules, view reports and logs.
 - **PC Check**: checks Sleep / Hibernate support and *Allow wake timers*, with a fix button that needs no admin rights.
-- **Check for Updates** (new in 1.3): installs the latest [release](../../releases) and reloads pyRevit, with Revit and your models open.
+- **Updates** (new in 1.3): installs the latest [release](../../releases) and reloads pyRevit, with Revit and your models open.
 - **Sync & Sleep**: Sync with Central all open models, schedule them to reopen, close Revit and the other open apps (it presses Save if they ask), count down 60 seconds (with Cancel), then Hibernate, Sleep or Shut down. If an app cannot be closed, the PC stays on and a PDF report says why.
 - **Shut down on a locked PC** (new in 1.0.1): Windows refuses a normal shutdown while the screen is locked, for example on an office PC after a TeamViewer session ends. The app then forces it, but only if no Revit is still open.
 - Works with Revit Server / central files (reuses the local copy + Reload Latest), ACC / BIM 360 and normal files. Always opens all worksets.
@@ -43,7 +43,7 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - The PC must allow Sleep or Hibernate with *Allow wake timers* enabled (**PC Check** tells you).
 
 ### Install
-See [Quick install](#quick-install--cài-đặt-nhanh). **cai-dat.bat** copies `RevitAutoOpen.extension` to `%APPDATA%\pyRevit\Extensions`; no admin rights needed. To update from 1.3 or later, click **Check for Updates**; from an older version, run the new **cai-dat.bat** the same way. Your schedules are kept.
+See [Quick install](#quick-install--cài-đặt-nhanh). **cai-dat.bat** copies `RevitAutoOpen.extension` to `%APPDATA%\pyRevit\Extensions`; no admin rights needed. To update from 1.3 or later, click **Updates**; from an older version, run the new **cai-dat.bat** the same way. Your schedules are kept.
 
 If cai-dat.bat can't run: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
@@ -66,7 +66,7 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - **Set Timer (Hẹn giờ)**: hẹn giờ máy tự thức (từ Sleep hoặc Hibernate) và mở các file đang mở bằng đúng phiên bản Revit đó. Hẹn một lần hoặc lặp lại hằng tuần, nhiều lịch cùng lúc, tối đa 4 file mỗi lịch, mỗi file một cửa sổ Revit.
 - **My Schedule (Lịch của tôi)**: xem, xóa lịch, xem báo cáo và nhật ký.
 - **PC Check (Kiểm tra máy)**: kiểm tra máy có Sleep / Hibernate được và có cho phép *wake timers* không, có nút sửa giúp, không cần quyền admin.
-- **Check for Updates (Cập nhật)** (mới ở 1.3): cài [bản phát hành](../../releases) mới nhất rồi Reload pyRevit, Revit và model vẫn mở.
+- **Updates (Cập nhật)** (mới ở 1.3): cài [bản phát hành](../../releases) mới nhất rồi Reload pyRevit, Revit và model vẫn mở.
 - **Sync & Sleep**: Sync with Central các file đang mở, hẹn giờ mở lại, đóng Revit và các app khác đang mở (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate, Sleep hoặc Shut down. App nào không đóng được thì máy vẫn bật và có báo cáo PDF ghi lý do.
 - **Shut down khi máy đang khóa màn hình** (mới ở 1.0.1): Windows không cho tắt máy bình thường khi đang khóa, ví dụ máy công ty sau khi ngắt TeamViewer. App sẽ ép tắt, nhưng chỉ khi không còn Revit nào đang mở.
 - Hỗ trợ Revit Server / file central (dùng lại bản local + Reload Latest), ACC / BIM 360 và file thường. Luôn mở tất cả workset.
@@ -79,7 +79,7 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - Máy cho phép Sleep hoặc Hibernate và bật *Allow wake timers* (nút **PC Check** sẽ kiểm tra).
 
 ### Cài đặt
-Xem [Cài đặt nhanh](#quick-install--cài-đặt-nhanh). **cai-dat.bat** chép `RevitAutoOpen.extension` vào `%APPDATA%\pyRevit\Extensions`, không cần quyền admin. Cập nhật: từ bản 1.3 trở đi bấm **Check for Updates**, bản cũ hơn thì chạy **cai-dat.bat** mới như vậy. Lịch đã hẹn vẫn giữ nguyên.
+Xem [Cài đặt nhanh](#quick-install--cài-đặt-nhanh). **cai-dat.bat** chép `RevitAutoOpen.extension` vào `%APPDATA%\pyRevit\Extensions`, không cần quyền admin. Cập nhật: từ bản 1.3 trở đi bấm **Updates**, bản cũ hơn thì chạy **cai-dat.bat** mới như vậy. Lịch đã hẹn vẫn giữ nguyên.
 
 Không chạy được cai-dat.bat: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 

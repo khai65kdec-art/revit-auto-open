@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Checks GitHub for a newer version and installs it."""
-__title__ = "Check for\nUpdates"
+__title__ = "Updates"
 __author__ = "Nguyen Sy Khai"
 
 import traceback

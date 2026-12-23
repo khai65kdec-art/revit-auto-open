@@ -10,7 +10,7 @@ Before you leave, set a timer and put the PC into **Hibernate** or **Sleep**. At
 ### Install (once, no admin rights)
 1. The PC must have **pyRevit**.
 2. Unzip, then double-click **cai-dat.bat**.
-3. Start Revit (if it is open: **pyRevit tab > Reload**). You get an **Auto Open** tab with 5 buttons: Set Timer, My Schedule, Sync & Sleep, PC Check, Check for Updates.
+3. Start Revit (if it is open: **pyRevit tab > Reload**). You get an **Auto Open** tab with 5 buttons: Set Timer, My Schedule, Sync & Sleep, PC Check, Updates.
 4. Click **PC Check**. *Allow wake timers* needs a ✔. If it is missing, click **Fix it for me**. If the PC blocks it, ask IT to turn it on.
 
 > If cai-dat.bat can't run: pyRevit tab > Settings > **Custom Extension Directories** > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
@@ -61,7 +61,7 @@ The app does **not** press any other dialog. It leaves them for you and records 
 - Schedules run while you are **still signed in** (a locked screen is fine). After Shut down, Sign out or Restart they do not run on time.
 - Missed schedule: within 12 hours, when you sign in or unlock the PC, the app opens the files and writes the reason in the report.
 
-### Check for Updates
+### Updates
 Click it to compare your version with the latest release on GitHub. If there is a newer one, click **Update now**: the app downloads it, backs up the old files, installs and reloads pyRevit. Revit and your models stay open, your schedules are kept. The old files are in `%APPDATA%\RevitAutoOpen-pyRevit\backup`.
 
 ### Uninstall
@@ -76,7 +76,7 @@ Trước khi về, hẹn giờ rồi cho máy **Hibernate** hoặc **Sleep**. T�
 ### Cài (1 lần, không cần admin)
 1. Máy phải có **pyRevit**.
 2. Giải nén zip, bấm đúp **cai-dat.bat**.
-3. Mở Revit (nếu đang mở: tab **pyRevit > Reload**). Sẽ có tab **Auto Open** với 5 nút: Set Timer, My Schedule, Sync & Sleep, PC Check, Check for Updates.
+3. Mở Revit (nếu đang mở: tab **pyRevit > Reload**). Sẽ có tab **Auto Open** với 5 nút: Set Timer, My Schedule, Sync & Sleep, PC Check, Updates.
 4. Bấm **PC Check**. Cần dấu ✔ ở *Allow wake timers*; thiếu thì bấm **Fix it for me**, máy chặn thì nhờ IT bật.
 
 > Nếu cai-dat.bat không chạy được: tab pyRevit > Settings > **Custom Extension Directories** > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
@@ -127,7 +127,7 @@ Hộp thoại khác app **không bấm**, để bạn tự xem, và được ghi
 - Lịch chạy khi bạn **vẫn đăng nhập** (khóa màn hình được). Shut down, Sign out, Restart thì lịch không chạy đúng giờ.
 - Lỡ giờ: trong vòng 12 tiếng, khi bạn đăng nhập hoặc mở khóa máy, app tự mở bù và ghi lý do vào báo cáo.
 
-### Check for Updates (cập nhật)
+### Updates (cập nhật)
 Bấm để so bản đang cài với bản phát hành mới nhất trên GitHub. Có bản mới thì bấm **Update now**: app tải về, sao lưu file cũ, cài rồi Reload pyRevit. Revit và model vẫn mở, lịch đã hẹn giữ nguyên. File cũ nằm ở `%APPDATA%\RevitAutoOpen-pyRevit\backup`.
 
 ### Gỡ
