@@ -1,5 +1,5 @@
 # Revit Auto Open – Hướng dẫn nhanh
-_v1.0.2 · Nguyen Sy Khai_
+_v1.1 · Nguyen Sy Khai_
 
 Trước khi về, hẹn giờ rồi cho máy **Hibernate** hoặc **Sleep**. Tới giờ máy tự thức, mở Revit và mở sẵn file.
 

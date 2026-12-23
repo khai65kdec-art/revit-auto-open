@@ -1,6 +1,9 @@
 # Revit Auto Open (pyRevit) – Nhật ký phiên bản
 _Tác giả: Nguyen Sy Khai_
 
+## v1.1 (23/12/2026)
+- Icon mới cho 4 nút: một màu, nét mảnh, đơn giản. Có bản riêng cho nền sáng và nền tối của Revit.
+
 ## v1.0.2 (22/12/2026)
 - Sửa lỗi: go-cai-dat.bat nay xóa hết lịch hẹn. Trước đây các lịch tạo từ v0.9 trở đi vẫn còn sau khi gỡ, máy vẫn tự thức và mở Revit.
 
