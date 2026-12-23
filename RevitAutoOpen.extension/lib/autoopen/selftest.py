@@ -21,7 +21,7 @@ def _find_panel():
 
 
 _PANEL = _find_panel()
-BUTTONS = ["HenGio", "LichCuaToi", "KiemTraMay", "SyncNghi"]
+BUTTONS = ["HenGio", "LichCuaToi", "KiemTraMay", "SyncNghi", "CapNhat"]
 
 
 def windows_check(flag):

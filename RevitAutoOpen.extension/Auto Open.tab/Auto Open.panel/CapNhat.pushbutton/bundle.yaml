@@ -1,0 +1,3 @@
+title: "Check for\nUpdates"
+tooltip: "Checks GitHub for a newer version, installs it and reloads pyRevit. Your schedules, reports and models stay as they are."
+author: "Nguyen Sy Khai"
