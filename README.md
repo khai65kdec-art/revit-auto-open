@@ -53,7 +53,7 @@ Uninstall: double-click **go-cai-dat.bat** (removes all schedules and the extens
 2. At the end of the day click **Sync & Sleep**, or sync, close Revit and put the PC to Sleep / Hibernate yourself. Don't Shut down, Sign out or Restart, or the schedule won't run on time.
 3. In the morning your models are open. PDF reports are saved in `Documents\Revit Auto Open - Bao cao`.
 
-The detailed guide ([HUONG-DAN.md](HUONG-DAN.md)) and the changelog ([CHANGELOG.md](CHANGELOG.md)) are in Vietnamese.
+Detailed guide: [HUONG-DAN.md](HUONG-DAN.md). Version history: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
