@@ -1,24 +1,23 @@
 # Revit Auto Open
 
-**Version 1.3** · [Releases](../../releases) · [Changelog](CHANGELOG.md)
+Your heavy Revit models, already open when you arrive. / Tới nơi là file Revit nặng đã mở sẵn.
 
-pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and your other apps, then Hibernate, Sleep or Shut down.
+<a href="https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe"><img src=".github/download.png" alt="Download Install-RevitAutoOpen.exe" width="340"></a>
 
-[English](#english) · [Tiếng Việt](#tiếng-việt)
+1. Click **Download**, then double-click **Install-RevitAutoOpen.exe**. No admin rights needed.
+2. Start Revit (if it is open: pyRevit tab > Reload), open the **Auto Open** tab, click **PC Check**.
+
+Needs Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit). The file is unsigned: if Windows blocks it, click **More info** > **Run anyway**.
+
+> **Tiếng Việt:** Bấm **Download**, rồi bấm đúp **Install-RevitAutoOpen.exe**, không cần quyền admin. Mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**. Cần Revit 2022–2027 và pyRevit. Windows chặn thì bấm **More info** > **Run anyway**.
+
+**Version 1.3** · [Releases](../../releases) · [Changelog](CHANGELOG.md) · [English](#english) · [Tiếng Việt](#tiếng-việt)
 
 ![Before and after](.github/demo.gif)
 
-## Quick install / Cài đặt nhanh
-
-Requires Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit).
-
-1. Download [**Install-RevitAutoOpen.exe**](https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe).
-2. Double-click it, no admin rights needed. The file is unsigned: if SmartScreen blocks it, click **More info** > **Run anyway**.
-3. Start Revit (if it is open: pyRevit tab > Reload), open the **Auto Open** tab, click **PC Check**.
+pyRevit extension that wakes your Windows PC from Sleep or Hibernate at a chosen time, starts Revit and opens your heavy models before you arrive. At the end of the day it can Sync with Central, close Revit and your other apps, then Hibernate, Sleep or Shut down.
 
 Limits: works from Sleep/Hibernate only (after Shut down it catches up at sign-in), needs *Allow wake timers*, max 4 models per schedule.
-
-Cần Revit 2022–2027 và pyRevit. Tải [**Install-RevitAutoOpen.exe**](https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe), bấm đúp để cài, không cần quyền admin (SmartScreen chặn thì bấm **More info** > **Run anyway**), mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**.
 
 ---
 
@@ -43,7 +42,7 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - The PC must allow Sleep or Hibernate with *Allow wake timers* enabled (**PC Check** tells you).
 
 ### Install
-See [Quick install](#quick-install--cài-đặt-nhanh). The installer copies the app to `%APPDATA%\pyRevit\Extensions`. If the app is already installed, also in a custom extension folder, it updates it there and keeps your schedules, a renamed tab and your own extra buttons. From 1.3 on you can also update with the **Updates** button.
+Use the [Download button](#revit-auto-open) at the top. The installer copies the app to `%APPDATA%\pyRevit\Extensions`. If the app is already installed, also in a custom extension folder, it updates it there and keeps your schedules, a renamed tab and your own extra buttons. From 1.3 on you can also update with the **Updates** button.
 
 Without the exe: download the [source zip](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), unzip and run **cai-dat.bat** (this one replaces the whole extension folder). If that can't run either: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
@@ -79,7 +78,7 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - Máy cho phép Sleep hoặc Hibernate và bật *Allow wake timers* (nút **PC Check** sẽ kiểm tra).
 
 ### Cài đặt
-Xem [Cài đặt nhanh](#quick-install--cài-đặt-nhanh). Bộ cài chép app vào `%APPDATA%\pyRevit\Extensions`. Nếu máy đã có app, kể cả ở thư mục extension riêng, bộ cài cập nhật ngay tại đó và giữ nguyên lịch hẹn, tab đã đổi tên và các nút riêng của bạn. Từ bản 1.3 cũng có thể cập nhật bằng nút **Updates**.
+Dùng [nút Download](#revit-auto-open) ở đầu trang. Bộ cài chép app vào `%APPDATA%\pyRevit\Extensions`. Nếu máy đã có app, kể cả ở thư mục extension riêng, bộ cài cập nhật ngay tại đó và giữ nguyên lịch hẹn, tab đã đổi tên và các nút riêng của bạn. Từ bản 1.3 cũng có thể cập nhật bằng nút **Updates**.
 
 Không dùng exe: tải [zip mã nguồn](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), giải nén, chạy **cai-dat.bat** (cách này thay toàn bộ thư mục extension). Vẫn không chạy được: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
