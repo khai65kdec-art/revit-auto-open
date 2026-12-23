@@ -9,11 +9,11 @@ Before you leave, set a timer and put the PC into **Hibernate** or **Sleep**. At
 
 ### Install (once, no admin rights)
 1. The PC must have **pyRevit**.
-2. Unzip, then double-click **cai-dat.bat**.
+2. Download [**Install-RevitAutoOpen.exe**](https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe) and double-click it.
 3. Start Revit (if it is open: **pyRevit tab > Reload**). You get an **Auto Open** tab with 5 buttons: Set Timer, My Schedule, Sync & Sleep, PC Check, Updates.
 4. Click **PC Check**. *Allow wake timers* needs a ✔. If it is missing, click **Fix it for me**. If the PC blocks it, ask IT to turn it on.
 
-> If cai-dat.bat can't run: pyRevit tab > Settings > **Custom Extension Directories** > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
+> If the exe can't run: download the [source zip](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), unzip, pyRevit tab > Settings > **Custom Extension Directories** > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
 ### Set Timer
 1. Open the files you want (Revit Server, network drive, ACC / BIM 360 or normal files) in **the Revit version** you will use.
@@ -65,7 +65,7 @@ The app does **not** press any other dialog. It leaves them for you and records 
 Click it to compare your version with the latest release on GitHub. If there is a newer one, click **Update now**: the app downloads it, backs up the old files, installs and reloads pyRevit. Revit and your models stay open, your schedules are kept. The old files are in `%APPDATA%\RevitAutoOpen-pyRevit\backup`.
 
 ### Uninstall
-Double-click **go-cai-dat.bat** (removes all schedules and the extension).
+Double-click **go-cai-dat.bat** from the source zip (removes all schedules and the extension).
 
 ---
 
@@ -75,11 +75,11 @@ Trước khi về, hẹn giờ rồi cho máy **Hibernate** hoặc **Sleep**. T�
 
 ### Cài (1 lần, không cần admin)
 1. Máy phải có **pyRevit**.
-2. Giải nén zip, bấm đúp **cai-dat.bat**.
+2. Tải [**Install-RevitAutoOpen.exe**](https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe) rồi bấm đúp.
 3. Mở Revit (nếu đang mở: tab **pyRevit > Reload**). Sẽ có tab **Auto Open** với 5 nút: Set Timer, My Schedule, Sync & Sleep, PC Check, Updates.
 4. Bấm **PC Check**. Cần dấu ✔ ở *Allow wake timers*; thiếu thì bấm **Fix it for me**, máy chặn thì nhờ IT bật.
 
-> Nếu cai-dat.bat không chạy được: tab pyRevit > Settings > **Custom Extension Directories** > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
+> Nếu exe không chạy được: tải [zip mã nguồn](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), giải nén, tab pyRevit > Settings > **Custom Extension Directories** > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
 ### Set Timer (hẹn giờ)
 1. Mở file cần mở sẵn (Revit Server, ổ mạng, ACC / BIM 360 hoặc file thường) bằng **đúng bản Revit** sẽ dùng.
@@ -131,4 +131,4 @@ Hộp thoại khác app **không bấm**, để bạn tự xem, và được ghi
 Bấm để so bản đang cài với bản phát hành mới nhất trên GitHub. Có bản mới thì bấm **Update now**: app tải về, sao lưu file cũ, cài rồi Reload pyRevit. Revit và model vẫn mở, lịch đã hẹn giữ nguyên. File cũ nằm ở `%APPDATA%\RevitAutoOpen-pyRevit\backup`.
 
 ### Gỡ
-Bấm đúp **go-cai-dat.bat** (xóa hết lịch hẹn và extension).
+Bấm đúp **go-cai-dat.bat** trong zip mã nguồn (xóa hết lịch hẹn và extension).

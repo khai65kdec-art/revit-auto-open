@@ -8,6 +8,7 @@ _Author: Nguyen Sy Khai_
 ### v1.3 (23 Dec 2026)
 - New button **Updates**: compares your version with the latest GitHub release, then downloads, installs and reloads pyRevit in one go. Revit and your models stay open.
 - The update backs up the old files first and puts them back if something fails. Schedules, a renamed tab and your own extra buttons or panels are not touched.
+- One-file installer **Install-RevitAutoOpen.exe**: double-click to install or update. It keeps your schedules, a renamed tab and your own buttons.
 
 ### v1.2 (23 Dec 2026)
 - The whole app is now in English: windows, button tooltips, messages, PDF reports and the install / uninstall files. No feature changes.
@@ -126,6 +127,7 @@ _Author: Nguyen Sy Khai_
 ### v1.3 (23/12/2026)
 - Nút mới **Updates**: so bản đang cài với bản phát hành mới nhất trên GitHub, rồi tải, cài và Reload pyRevit trong một lần. Revit và model vẫn mở.
 - Trước khi cập nhật app sao lưu file cũ, có lỗi thì trả lại như cũ. Lịch hẹn, tab đã đổi tên và các nút, panel riêng của bạn không bị đụng tới.
+- Bộ cài một file **Install-RevitAutoOpen.exe**: bấm đúp là cài hoặc cập nhật. Lịch hẹn, tab đã đổi tên và các nút riêng của bạn được giữ nguyên.
 
 ### v1.2 (23/12/2026)
 - Toàn bộ app chuyển sang tiếng Anh: cửa sổ, chú thích nút, thông báo, báo cáo PDF và file cài / gỡ. Tính năng không đổi.
