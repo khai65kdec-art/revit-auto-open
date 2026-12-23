@@ -119,11 +119,68 @@ def run(uiapp, items):
         popups.stop()
 
 
+# ---- 24/12/2026: close Revit without a sync ----
+
+def save_only(app):
+    """Keeps the work of every open file on this PC, sends nothing to central.
+    Stops at the first file that cannot be saved. Returns (ok, error text)."""
+    for d in list(app.Documents):
+        try:
+            if d.IsLinked or not d.IsModified:
+                continue
+            storage.log("  Save (no sync): " + d.Title)
+            d.Save()
+        except Exception as ex:
+            err = d.Title + u": " + str(ex)
+            storage.log("  NOT saved: " + err)
+            return False, err
+    storage.log("End of day: files saved on this PC, NOT synced.")
+    return True, None
+
+
+def unsynced_cloud_schedules(items):
+    """Active schedules that would open one of these cloud models. The opening
+    chooses 'Discard' for unsynced cloud changes, so they would be lost."""
+    from autoopen import model
+    keys = set()
+    for it in items:
+        if it["cloud"] and it["workshared"]:
+            e, _ = model.entry(it["doc"])
+            if e:
+                keys.add(storage.model_key(e))
+    return [s for s in storage.list_all() if storage.is_active(s) and not s.get("test_only") and
+            any(storage.model_key(m) in keys for m in storage.models(s))]
+
+
+def close_saved_files(uiapp):
+    """Closes every (already saved) file without a dialog. Revit cannot close
+    the active file through its API, so an empty file is made active first.
+    Closing them with File > Exit instead would ask 'Synchronize with Central?'."""
+    from System.IO import Path
+    from Autodesk.Revit.DB import SaveAsOptions, UnitSystem
+    app = uiapp.Application
+    docs = [d for d in app.Documents if not d.IsLinked]
+    path = os.path.join(Path.GetTempPath(), "RevitAutoOpen_closing.rvt")
+    opts = SaveAsOptions()
+    opts.OverwriteExistingFile = True
+    blank = app.NewProjectDocument(UnitSystem.Metric)
+    blank.SaveAs(path, opts)
+    blank.Close(False)
+    uiapp.OpenAndActivateDocument(path)
+    for d in docs:
+        name = d.Title
+        if d.IsModified:  # changed after the save: leave it to Revit's own question
+            storage.log("  Left open (has new changes): " + name)
+            continue
+        d.Close(False)
+        storage.log("  Closed without sync: " + name)
+
+
 def rest_script():
     return os.path.join(os.path.dirname(os.path.abspath(__file__)), "rest.ps1")
 
 
-def launch_rest(mode=HIBERNATE, seconds=60, dry_run=False, failed=False):
+def launch_rest(mode=HIBERNATE, seconds=60, dry_run=False, failed=False, no_sync=False):
     """Starts rest.ps1 (outside Revit): waits for this Revit to close, counts
     down with a Cancel button, then sleeps / shuts down the PC.
     failed=True: sync had errors, Revit stays open, so no waiting and always
@@ -133,9 +190,9 @@ def launch_rest(mode=HIBERNATE, seconds=60, dry_run=False, failed=False):
         mode = HIBERNATE  # Revit stays open: never Shut down, Hibernate keeps it
     pdf = report.latest_pdf() or ""
     args = ('-NoProfile -NonInteractive -ExecutionPolicy Bypass -WindowStyle Hidden -File "%s" -Dir "%s" '
-            '-RevitPid %d -Mode %s -Seconds %d -Report "%s" -CloseApps%s%s' % (
+            '-RevitPid %d -Mode %s -Seconds %d -Report "%s" -CloseApps%s%s%s' % (
                 rest_script(), storage.folder(), 0 if failed else Process.GetCurrentProcess().Id, mode, seconds,
-                pdf, " -SyncFailed" if failed else "", " -DryRun" if dry_run else ""))
+                pdf, " -SyncFailed" if failed else "", " -NoSync" if no_sync else "", " -DryRun" if dry_run else ""))
     psi = ProcessStartInfo("powershell.exe", args)
     psi.UseShellExecute = False
     psi.CreateNoWindow = True

@@ -37,6 +37,8 @@ def windows_check(flag):
                     make_dim_test_files(uiapp.Application, flag[len("selftest-dimfile:"):])
                 elif flag.startswith("selftest-endofday:"):
                     endofday_test(uiapp, flag[len("selftest-endofday:"):])
+                elif flag.startswith("selftest-nosync:"):
+                    nosync_test(uiapp, flag[len("selftest-nosync:"):])
                 elif flag == "selftest-t3lab":
                     t3lab_test()
                 elif flag.startswith("selftest-morning:"):
@@ -207,6 +209,28 @@ def endofday_test(uiapp, folder):
     assert report.latest_pdf(), "no PDF"
     storage.log("SELFTEST end of day: sync + save OK, report " + report.latest_pdf())
     endofday.launch_rest(endofday.SLEEP, 5, dry_run=True)
+    endofday.exit_revit(uiapp)
+
+
+def nosync_test(uiapp, folder):
+    """'Close Revit without syncing' on test files: the local copy keeps the
+    change, central does not get it, Revit exits and rest.ps1 runs as a TEST."""
+    from autoopen import endofday
+    from Autodesk.Revit.DB import ModelPathUtils, OpenOptions
+    if not os.path.isdir(folder):
+        os.makedirs(folder)
+    central, local = _make_central(uiapp.Application, folder, "EodNoSync")
+    ui = uiapp.OpenAndActivateDocument(ModelPathUtils.ConvertUserVisiblePathToModelPath(local), OpenOptions(), False)
+    _add_level(ui.Document, 11.0)
+    t_central, t_local = os.path.getmtime(central), os.path.getmtime(local)
+    ok, err = endofday.save_only(uiapp.Application)
+    assert ok, err
+    endofday.close_saved_files(uiapp)
+    left = [d.Title for d in uiapp.Application.Documents]
+    assert left == ["RevitAutoOpen_closing"] or left == ["RevitAutoOpen_closing.rvt"], left
+    assert os.path.getmtime(local) > t_local and os.path.getmtime(central) == t_central
+    storage.log("SELFTEST no sync: local saved, central untouched, files closed without a dialog")
+    endofday.launch_rest(endofday.HIBERNATE, 5, dry_run=True, no_sync=True)
     endofday.exit_revit(uiapp)
 
 

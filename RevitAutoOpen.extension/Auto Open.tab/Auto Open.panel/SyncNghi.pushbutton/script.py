@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Sync, then rest: Sync with Central all open files, close Revit,
+"""Sync (or only save), then rest: Sync with Central all open files, close Revit,
 count down 60 seconds (with Cancel), then Hibernate / Sleep / Shut down."""
 __title__ = "Sync &\nSleep"
 __author__ = "Nguyen Sy Khai"
@@ -76,11 +76,68 @@ class MorningWindow(forms.WPFWindow):
         self.Close()
 
 
+SYNC, NO_SYNC = u"Sync with Central, then close Revit", u"Close Revit without syncing"
+
+
+def close_without_sync(app, items):
+    """Save on this PC only, close Revit and the other apps, then rest."""
+    shared = [it for it in items if it["workshared"]]
+    text = (u"Close WITHOUT syncing?\n\n" + u"\n".join(u"  - " + it["name"] for it in items) +
+            u"\n\nYour changes are saved on this PC only. Central does NOT get them")
+    text += (u", and the elements you borrowed stay yours until you sync." if shared else u".")
+    text += (u"\n\nThen Revit and the other apps close (Save is pressed if they ask), and the PC rests after a "
+             u"60-second countdown (with Cancel). No reopening time is set.")
+    lost = endofday.unsynced_cloud_schedules(items)
+    if lost:
+        text += (u"\n\nWARNING: you have a schedule that opens one of these cloud models. It opens the latest cloud version and "
+                 u"DISCARDS your unsynced changes:\n" +
+                 u"\n".join(u"  - " + storage.when_text(s) + u": " + storage.names_text(s) for s in lost) +
+                 u"\nCancel and delete it in My Schedule, or sync instead.")
+    if missed.other_revit_running():
+        text += u"\n\nNote: ANOTHER Revit window is open. It is not saved or closed."
+    pick = forms.alert(text, title=TITLE, options=[u"Hibernate (recommended)", u"Sleep", u"Shut down", u"Cancel"])
+    if not pick or pick == u"Cancel":
+        return
+    mode = {u"Shut down": endofday.SHUTDOWN, u"Sleep": endofday.SLEEP}.get(pick, endofday.HIBERNATE)
+    active = [s for s in storage.list_all() if storage.is_active(s) and not s.get("test_only")]
+    if mode == endofday.SHUTDOWN and active and not confirm_shutdown(active):
+        return
+    ok, err = endofday.save_only(app)
+    if not ok:
+        forms.alert(u"This file could not be saved, so nothing was closed and the PC stays on:\n\n" + err +
+                    u"\n\nSave or close it yourself, then try again.", title=TITLE)
+        return
+    try:
+        endofday.close_saved_files(__revit__)  # noqa: F821
+    except Exception as ex:
+        storage.log("Closing without sync stopped: " + str(ex))
+        forms.alert(u"Your files are saved, but Revit could not close them by itself:\n" + str(ex) +
+                    u"\n\nThe PC stays on. Please close Revit yourself.", title=TITLE)
+        return
+    endofday.launch_rest(mode, 60, no_sync=True)
+    endofday.exit_revit(__revit__)  # noqa: F821
+
+
+def confirm_shutdown(active):
+    return forms.alert(u"You have %d schedule(s) set. After Shut down the PC can NOT turn itself back on, "
+                       u"so they will not run on time.\n\nShut down anyway?" % len(active),
+                       title=TITLE, yes=True, no=True)
+
+
 def main():
     app = __revit__.Application  # noqa: F821 (pyRevit built-in)
     all_items = endofday.candidates(app)
     if not all_items:
         forms.alert(u"No project file is open in this Revit window.", title=TITLE)
+        return
+    way = forms.alert(u"How do you want to finish?\n\n"
+                      u"Without syncing, your changes are saved on this PC only and central does not get them.",
+                      title=TITLE, options=[SYNC, NO_SYNC, u"Cancel"])
+    if way == NO_SYNC:
+        waketask.migrate()
+        close_without_sync(app, all_items)
+        return
+    if way != SYNC:
         return
     # 1. which files (default: every workshared file + every file with unsaved changes)
     choices = [Item(it, checked=it["workshared"] or it["modified"]) for it in all_items]
@@ -108,9 +165,7 @@ def main():
         return
     mode = {u"Shut down": endofday.SHUTDOWN, u"Sleep": endofday.SLEEP}.get(pick, endofday.HIBERNATE)
     if mode == endofday.SHUTDOWN and active:
-        if not forms.alert(u"You have %d schedule(s) set. After Shut down the PC can NOT turn itself back on, "
-                           u"so they will not run on time.\n\nShut down anyway?" % len(active),
-                           title=TITLE, yes=True, no=True):
+        if not confirm_shutdown(active):
             return
 
     # 3. reopen the same files: pick date + time directly (16/12/2026, approved)

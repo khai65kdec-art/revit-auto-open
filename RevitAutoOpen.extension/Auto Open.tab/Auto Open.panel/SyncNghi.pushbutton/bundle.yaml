@@ -1,3 +1,3 @@
 title: "Sync &\nSleep"
-tooltip: "Sync with Central all open files (relinquishes worksets, saves local copies), sets a time to reopen them, closes Revit, counts down 60 seconds with a Cancel button, then Hibernate, Sleep or Shut down. If a sync fails: the local copy is saved, Revit stays open and the PC still rests."
+tooltip: "Sync with Central all open files (relinquishes worksets, saves local copies), sets a time to reopen them, closes Revit, counts down 60 seconds with a Cancel button, then Hibernate, Sleep or Shut down. Can also close Revit without syncing (changes are saved on this PC only). If a sync fails: the local copy is saved, Revit stays open and the PC still rests."
 author: "Nguyen Sy Khai"

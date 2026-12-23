@@ -2,12 +2,13 @@
 # (panel with time waited + Cancel), close the other apps, count down 60 s (Cancel), then rest.
 # -DryRun: everything except the real Sleep / Shut down (for tests).
 # Author: Nguyen Sy Khai
-param([string]$Dir, [int]$RevitPid, [string]$Mode = 'Sleep', [int]$Seconds = 60, [int]$WaitMin = 15, [string]$Report = '', [switch]$SyncFailed, [switch]$DryRun, [switch]$CloseApps, [int[]]$OnlyPids = @(), [string]$ReportDir = '', [string[]]$BlockerNames = @('DesktopConnector.Applications.Tray'))
+param([string]$Dir, [int]$RevitPid, [string]$Mode = 'Sleep', [int]$Seconds = 60, [int]$WaitMin = 15, [string]$Report = '', [switch]$SyncFailed, [switch]$NoSync, [switch]$DryRun, [switch]$CloseApps, [int[]]$OnlyPids = @(), [string]$ReportDir = '', [string[]]$BlockerNames = @('DesktopConnector.Applications.Tray'))
 $ErrorActionPreference = 'Continue'
 function Write-Log($m) {
   try { [IO.File]::AppendAllText((Join-Path $Dir 'log.txt'), (Get-Date -Format 'yyyy-MM-dd HH:mm:ss') + '  ' + $m + "`r`n", [Text.Encoding]::UTF8) } catch { }
 }
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+$done = if ($NoSync) { 'Files saved, not synced' } else { 'Sync done' }
 
 
 function New-Panel([string]$text, [string]$btn) {
@@ -30,14 +31,14 @@ function New-Panel([string]$text, [string]$btn) {
 $script:cancel = $false
 if ($RevitPid -gt 0 -and (Get-Process -Id $RevitPid -ErrorAction SilentlyContinue)) {
   $t0 = Get-Date; $script:timedOut = $false
-  $wf = New-Panel 'Sync done. Waiting for Revit to close fully...' 'Cancel (keep PC on)'
+  $wf = New-Panel "$done. Waiting for Revit to close fully..." 'Cancel (keep PC on)'
   $wf.Controls['btn'].Add_Click({ $script:cancel = $true; $wf.Close() })
   $wt = New-Object Windows.Forms.Timer; $wt.Interval = 1000
   $wt.Add_Tick({
     if (-not (Get-Process -Id $RevitPid -ErrorAction SilentlyContinue)) { $wt.Stop(); $wf.Close(); return }
     $s = [int]((Get-Date) - $t0).TotalSeconds
     if ($s -gt $WaitMin * 60) { $script:timedOut = $true; $wt.Stop(); $wf.Close(); return }
-    $wf.Controls['msg'].Text = "Sync done. Waiting for Revit to close fully (it is freeing memory)...`nWaited " + [int][Math]::Floor($s / 60) + " min " + ($s % 60) + " s."
+    $wf.Controls['msg'].Text = "$done. Waiting for Revit to close fully (it is freeing memory)...`nWaited " + [int][Math]::Floor($s / 60) + " min " + ($s % 60) + " s."
   })
   $wf.Add_Shown({ $wt.Start(); $wf.Activate() })
   [void]$wf.ShowDialog(); $wt.Stop()
@@ -101,13 +102,13 @@ $b = New-Object Windows.Forms.Button
 $b.Text = 'Cancel (keep PC on)'; $b.Location = New-Object Drawing.Point(120, 92); $b.Size = New-Object Drawing.Size(180, 36)
 $f.Controls.Add($b); $f.CancelButton = $b
 $script:left = $Seconds
-$head = if ($SyncFailed) { "Some files FAILED to sync (local copies saved, Revit left open)." } elseif ($CloseApps) { "Sync done, Revit and the other apps are closed." } else { "Sync done, Revit is closed." }
+$head = if ($SyncFailed) { "Some files FAILED to sync (local copies saved, Revit left open)." } elseif ($CloseApps) { "$done, Revit and the other apps are closed." } else { "$done, Revit is closed." }
 $l.Text = "$head`nThe PC will $what in $($script:left) seconds."
 $b.Add_Click({ $script:cancel = $true; $f.Close() })
 $tm = New-Object Windows.Forms.Timer; $tm.Interval = 1000
 $tm.Add_Tick({
   $script:left--
-  $head = if ($SyncFailed) { "Some files FAILED to sync (local copies saved, Revit left open)." } elseif ($CloseApps) { "Sync done, Revit and the other apps are closed." } else { "Sync done, Revit is closed." }
+  $head = if ($SyncFailed) { "Some files FAILED to sync (local copies saved, Revit left open)." } elseif ($CloseApps) { "$done, Revit and the other apps are closed." } else { "$done, Revit is closed." }
 $l.Text = "$head`nThe PC will $what in $($script:left) seconds."
   if ($script:left -le 0) { $tm.Stop(); $f.Close() }
 })

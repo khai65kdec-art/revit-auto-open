@@ -12,7 +12,7 @@ Needs Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit). W
 
 > **Tiếng Việt:** Bấm **Download**, giải nén (chuột phải > **Extract All**), rồi bấm đúp **Install-RevitAutoOpen** là xong, không cần quyền admin. Mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**. Cần Revit 2022–2027 và pyRevit. Windows có thể báo không rõ nhà phát hành vì file chưa ký số: bấm **Run**, hoặc **More info** > **Run anyway**. Máy công ty có thể bị IT chặn.
 
-**Version 1.3** · [Releases](../../releases) · [Changelog](docs/CHANGELOG.md) · [English](#english) · [Tiếng Việt](#tiếng-việt)
+**Version 1.4** · [Releases](../../releases) · [Changelog](docs/CHANGELOG.md) · [English](#english) · [Tiếng Việt](#tiếng-việt)
 
 ![Before and after](.github/demo.gif)
 
@@ -31,7 +31,7 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 - **My Schedule**: list and delete schedules, view reports and logs.
 - **PC Check**: checks Sleep / Hibernate support and *Allow wake timers*, with a fix button that needs no admin rights.
 - **Updates** (new in 1.3): installs the latest [release](../../releases) and reloads pyRevit, with Revit and your models open.
-- **Sync & Sleep**: Sync with Central all open models, schedule them to reopen, close Revit and the other open apps (it presses Save if they ask), count down 60 seconds (with Cancel), then Hibernate, Sleep or Shut down. If an app cannot be closed, the PC stays on and a PDF report says why.
+- **Sync & Sleep**: Sync with Central all open models, schedule them to reopen, close Revit and the other open apps (it presses Save if they ask), count down 60 seconds (with Cancel), then Hibernate, Sleep or Shut down. If an app cannot be closed, the PC stays on and a PDF report says why. It can also close Revit **without syncing** (new in 1.4): your changes are saved on this PC only.
 - **Shut down on a locked PC** (new in 1.0.1): Windows refuses a normal shutdown while the screen is locked, for example on an office PC after a TeamViewer session ends. The app then forces it, but only if no Revit is still open.
 - Works with Revit Server / central files (reuses the local copy + Reload Latest), ACC / BIM 360 and normal files. Always opens all worksets.
 - Catch-up open when a schedule was missed (within 12 hours, when you sign in or unlock), handles a few known dialogs (Communication Error, Unresolved References...) and writes a **PDF report** for each auto-open: which dialogs appeared, when, and what the app pressed.
@@ -67,7 +67,7 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 - **My Schedule (Lịch của tôi)**: xem, xóa lịch, xem báo cáo và nhật ký.
 - **PC Check (Kiểm tra máy)**: kiểm tra máy có Sleep / Hibernate được và có cho phép *wake timers* không, có nút sửa giúp, không cần quyền admin.
 - **Updates (Cập nhật)** (mới ở 1.3): cài [bản phát hành](../../releases) mới nhất rồi Reload pyRevit, Revit và model vẫn mở.
-- **Sync & Sleep**: Sync with Central các file đang mở, hẹn giờ mở lại, đóng Revit và các app khác đang mở (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate, Sleep hoặc Shut down. App nào không đóng được thì máy vẫn bật và có báo cáo PDF ghi lý do.
+- **Sync & Sleep**: Sync with Central các file đang mở, hẹn giờ mở lại, đóng Revit và các app khác đang mở (app nào hỏi lưu thì bấm Lưu), đếm ngược 60 giây (có nút Hủy) rồi cho máy Hibernate, Sleep hoặc Shut down. App nào không đóng được thì máy vẫn bật và có báo cáo PDF ghi lý do. Cũng có thể đóng Revit **không Sync** (mới ở 1.4): thay đổi chỉ lưu trên máy này.
 - **Shut down khi máy đang khóa màn hình** (mới ở 1.0.1): Windows không cho tắt máy bình thường khi đang khóa, ví dụ máy công ty sau khi ngắt TeamViewer. App sẽ ép tắt, nhưng chỉ khi không còn Revit nào đang mở.
 - Hỗ trợ Revit Server / file central (dùng lại bản local + Reload Latest), ACC / BIM 360 và file thường. Luôn mở tất cả workset.
 - Mở bù khi máy lỡ giờ hẹn (trong 12 tiếng, khi bạn đăng nhập hoặc mở khóa), tự xử lý một số hộp thoại đã biết (Communication Error, Unresolved References...) và ghi **báo cáo PDF** mỗi lần tự mở: hộp thoại nào đã hiện, lúc mấy giờ, app đã bấm gì.

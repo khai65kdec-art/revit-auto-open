@@ -116,7 +116,7 @@
 
     <DockPanel Margin="12,8,12,6">
       <TextBlock x:Name="footer" DockPanel.Dock="Left" Foreground="#9A93AE" FontSize="11" VerticalAlignment="Center"
-                 Text="v1.3 · Nguyen Sy Khai"/>
+                 Text="v1.4 · Nguyen Sy Khai"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button x:Name="bt_test" Content="Test run in 3 minutes" Click="test_click"/>
         <Button x:Name="bt_save" Content="Save" IsDefault="True" FontWeight="SemiBold" Click="save_click"/>

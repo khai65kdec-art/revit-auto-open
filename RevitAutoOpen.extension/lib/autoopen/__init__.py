@@ -6,7 +6,7 @@ model (Revit Server / file central: reuse local + Reload Latest; ACC / BIM 360;
 normal file). Personal use, Sleep only, no admin rights needed.
 """
 APP_NAME = "Revit Auto Open"
-VERSION = "1.3"
+VERSION = "1.4"
 AUTHOR = "Nguyen Sy Khai"
 
 # pyRevit's startup engine on Revit 2025+ (.NET 8/10) does not load every

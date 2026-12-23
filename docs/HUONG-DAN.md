@@ -1,5 +1,5 @@
 # Revit Auto Open – Quick guide
-_v1.3 · Nguyen Sy Khai_
+_v1.4 · Nguyen Sy Khai_
 
 [English](#english) · [Tiếng Việt](#tiếng-việt)
 
@@ -32,6 +32,8 @@ The app syncs, closes Revit, closes the other apps (it presses Save if they ask)
 - **Shut down while the screen is locked**: the app forces the shutdown, unless another Revit is still open.
 
 If you don't use this button, sync, close Revit and put the PC into Hibernate / Sleep yourself. Keep a laptop plugged in.
+
+**Close without syncing**: at the first question choose **Close Revit without syncing**, then Hibernate, Sleep or Shut down. The app saves your files on this PC only, closes Revit and the other apps, then the PC rests. Central does not get your changes, and the elements you borrowed stay yours until you sync. No reopening time is set. If a schedule opens the same cloud model (ACC / BIM 360), the app warns you, because opening it discards unsynced changes.
 
 ### My Schedule (schedules and reports)
 - See your schedules, tick them and click **Delete selected**, or **Turn all off**.
@@ -98,6 +100,8 @@ App Sync, đóng Revit, đóng các app khác (app nào hỏi lưu thì bấm L�
 - **Shut down khi máy đang khóa màn hình**: app ép tắt, trừ khi còn một Revit khác đang mở.
 
 Không dùng nút này thì tự Sync, đóng Revit rồi cho máy Hibernate / Sleep. Laptop thì cắm sạc.
+
+**Đóng không Sync**: ở câu hỏi đầu chọn **Close Revit without syncing**, rồi chọn Hibernate, Sleep hoặc Shut down. App chỉ lưu file trên máy này, đóng Revit và các app khác, rồi máy nghỉ. Central không nhận thay đổi của bạn, và các phần bạn đang mượn vẫn do bạn giữ tới khi Sync. Không hẹn giờ mở lại. Nếu có lịch mở đúng model cloud đó (ACC / BIM 360) thì app sẽ cảnh báo, vì khi mở, thay đổi chưa Sync sẽ bị bỏ.
 
 ### My Schedule (lịch và báo cáo)
 - Xem lịch, tích ô rồi **Delete selected**, hoặc **Turn all off**.
