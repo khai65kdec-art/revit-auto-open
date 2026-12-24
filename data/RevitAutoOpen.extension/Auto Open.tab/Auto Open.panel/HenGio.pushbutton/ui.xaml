@@ -1,0 +1,127 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Revit Auto Open - Set Timer" Width="480" SizeToContent="Height"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        FontFamily="Segoe UI" FontSize="13" Background="#F6F4FB">
+  <Window.Resources>
+    <Style TargetType="Border" x:Key="Card">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="12"/>
+      <Setter Property="Margin" Value="12,6,12,6"/>
+      <Setter Property="BorderBrush" Value="#E3DDF3"/>
+      <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+    <Style TargetType="Button">
+      <Setter Property="Padding" Value="14,6"/>
+      <Setter Property="Margin" Value="6,0,0,0"/>
+    </Style>
+  </Window.Resources>
+  <StackPanel>
+    <Border Padding="16,12">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+          <GradientStop Color="#7B4FE0" Offset="0"/>
+          <GradientStop Color="#D475CE" Offset="1"/>
+        </LinearGradientBrush>
+      </Border.Background>
+      <StackPanel>
+        <TextBlock Text="Revit Auto Open" Foreground="White" FontSize="18" FontWeight="SemiBold"/>
+        <TextBlock x:Name="header_sub" Text="Revit 20xx · Your files are open when you arrive" Foreground="White" Opacity="0.9"/>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+      <StackPanel>
+        <DockPanel>
+          <TextBlock x:Name="count_text" DockPanel.Dock="Right" Text="1/4" Foreground="#6B6480" FontSize="11"/>
+          <TextBlock Text="Files to open (up to 4, opened from top to bottom)" Foreground="#6B6480" FontSize="11"/>
+        </DockPanel>
+        <ListBox x:Name="lb_models" Height="92" Margin="0,4,0,0" BorderBrush="#E3DDF3"/>
+        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+          <Button x:Name="bt_add_open" Content="Add open files" Margin="0" Click="add_open_click"/>
+          <Button x:Name="bt_up" Content="Move up" Click="up_click"/>
+          <Button x:Name="bt_remove" Content="Remove selected" Click="remove_click"/>
+        </StackPanel>
+        <TextBlock Text="To add another file: open it in Revit (any window of the same version), then click 'Add open files'."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+        <StackPanel x:Name="panel_inst" Margin="0,8,0,0">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Open in" VerticalAlignment="Center" Width="60"/>
+            <ComboBox x:Name="cb_inst" Width="300" SelectionChanged="inst_changed"/>
+          </StackPanel>
+          <TextBlock x:Name="inst_note" Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="60,2,0,0"/>
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+      <StackPanel>
+        <TextBlock Text="When" Foreground="#6B6480" FontSize="11" Margin="0,0,0,4"/>
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="rb_once" Content="One time" IsChecked="True" Margin="0,0,16,0" Checked="mode_changed"/>
+          <RadioButton x:Name="rb_repeat" Content="Repeat weekly" Checked="mode_changed"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+          <TextBlock Text="Time" VerticalAlignment="Center" Width="40"/>
+          <ComboBox x:Name="cb_hour" Width="60"/>
+          <TextBlock Text=":" VerticalAlignment="Center" Margin="4,0"/>
+          <ComboBox x:Name="cb_minute" Width="60"/>
+        </StackPanel>
+        <StackPanel x:Name="panel_once" Orientation="Horizontal" Margin="0,8,0,0">
+          <TextBlock Text="Date" VerticalAlignment="Center" Width="40"/>
+          <DatePicker x:Name="dp_date" Width="160" SelectedDateFormat="Short"/>
+        </StackPanel>
+        <WrapPanel x:Name="panel_days" Margin="0,8,0,0" Visibility="Collapsed">
+          <CheckBox x:Name="d1" Content="Mon" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d2" Content="Tue" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d3" Content="Wed" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d4" Content="Thu" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d5" Content="Fri" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d6" Content="Sat" Margin="0,0,10,0"/>
+          <CheckBox x:Name="d0" Content="Sun"/>
+        </WrapPanel>
+        <TextBlock Text="Set it earlier than your arrival by the time the file takes to open (1 hour to open: set it 1 hour earlier)."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      </StackPanel>
+    </Border>
+
+    <Border x:Name="card_local" Style="{StaticResource Card}">
+      <StackPanel>
+        <TextBlock Text="Local copy" Foreground="#6B6480" FontSize="11" Margin="0,0,0,4"/>
+        <CheckBox x:Name="cb_reuse" Content="Reuse the existing local copy + Reload Latest (faster)" IsChecked="True"/>
+        <TextBlock Text="Unticked: creates a new local copy (the old one moves to the RevitAutoOpen_backup folder, it is not deleted)."
+                   Foreground="#6B6480" FontSize="11" TextWrapping="Wrap" Margin="20,2,0,6"/>
+        <DockPanel>
+          <Button x:Name="bt_browse" Content="Browse..." DockPanel.Dock="Right" Click="browse_click"/>
+          <TextBox x:Name="tb_local" VerticalContentAlignment="Center"/>
+        </DockPanel>
+      </StackPanel>
+    </Border>
+    <Border x:Name="card_note" Style="{StaticResource Card}" Visibility="Collapsed">
+      <TextBlock x:Name="note_text" TextWrapping="Wrap" Foreground="#6B6480"/>
+    </Border>
+
+    <Border Style="{StaticResource Card}" Background="#FDECEC" BorderBrush="#F2B8B5">
+      <StackPanel>
+        <TextBlock Text="⚠ Schedules ONLY run when the PC is in Sleep or Hibernate" FontWeight="SemiBold" Foreground="#B3261E"/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="Before you leave: Save / Sync, close Revit, then Start > Power > Sleep or Hibernate. Keep a laptop plugged in."/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0"
+                   Text="After Shut down, Sign out, Restart, or pressing the PC's power button (if it is set to Shut down), the schedule will NOT run on time."/>
+        <TextBlock TextWrapping="Wrap" Margin="0,4,0,0" Foreground="#6B6480" FontSize="11"
+                   Text="Missed schedule: when you turn on the PC and sign in, the app opens the files and reports the reason. 'PC Check' shows what the power button does."/>
+      </StackPanel>
+    </Border>
+
+    <DockPanel Margin="12,8,12,6">
+      <TextBlock x:Name="footer" DockPanel.Dock="Left" Foreground="#9A93AE" FontSize="11" VerticalAlignment="Center"
+                 Text="v1.4 · Nguyen Sy Khai"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button x:Name="bt_test" Content="Test run in 3 minutes" Click="test_click"/>
+        <Button x:Name="bt_save" Content="Save" IsDefault="True" FontWeight="SemiBold" Click="save_click"/>
+        <Button Content="Cancel" IsCancel="True"/>
+      </StackPanel>
+    </DockPanel>
+  </StackPanel>
+</Window>
