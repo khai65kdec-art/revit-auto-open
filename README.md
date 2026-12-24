@@ -2,16 +2,17 @@
 
 Your heavy Revit models, already open when you arrive. / Tới nơi là file Revit nặng đã mở sẵn.
 
-<a href="https://github.com/khai65kdec-art/revit-auto-open/releases/latest/download/Install-RevitAutoOpen.exe"><img src=".github/download.png" alt="Download Install-RevitAutoOpen.exe" width="340"></a>
+<a href="https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/download.zip"><img src=".github/download.png" alt="Download Revit Auto Open" width="340"></a>
 
-1. Click **Download**, then double-click **Install-RevitAutoOpen.exe**. No admin rights needed.
-2. Start Revit (if it is open: pyRevit tab > Reload), open the **Auto Open** tab, click **PC Check**.
+1. Click **Download** and unzip (right-click > **Extract All**).
+2. Double-click **Install-RevitAutoOpen**. That's it, no admin rights needed.
+3. Start Revit (if it is open: pyRevit tab > Reload), open the **Auto Open** tab, click **PC Check**.
 
-Needs Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit). The file is unsigned: if Windows blocks it, click **More info** > **Run anyway**.
+Needs Revit 2022–2027 and [pyRevit](https://github.com/pyrevitlabs/pyRevit). Windows may say the publisher is unknown, because the file is not signed: click **Run**, or **More info** > **Run anyway**. On a company PC, IT may block it.
 
-> **Tiếng Việt:** Bấm **Download**, rồi bấm đúp **Install-RevitAutoOpen.exe**, không cần quyền admin. Mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**. Cần Revit 2022–2027 và pyRevit. Windows chặn thì bấm **More info** > **Run anyway**.
+> **Tiếng Việt:** Bấm **Download**, giải nén (chuột phải > **Extract All**), rồi bấm đúp **Install-RevitAutoOpen** là xong, không cần quyền admin. Mở Revit (đang mở thì tab pyRevit > Reload), tab **Auto Open** > **PC Check**. Cần Revit 2022–2027 và pyRevit. Windows có thể báo không rõ nhà phát hành vì file chưa ký số: bấm **Run**, hoặc **More info** > **Run anyway**. Máy công ty có thể bị IT chặn.
 
-**Version 1.3** · [Releases](../../releases) · [Changelog](CHANGELOG.md) · [English](#english) · [Tiếng Việt](#tiếng-việt)
+**Version 1.3** · [Releases](../../releases) · [Changelog](docs/CHANGELOG.md) · [English](#english) · [Tiếng Việt](#tiếng-việt)
 
 ![Before and after](.github/demo.gif)
 
@@ -44,16 +45,16 @@ Large Revit projects can take an hour to open. Revit Auto Open schedules the PC 
 ### Install
 Use the [Download button](#revit-auto-open) at the top. The installer copies the app to `%APPDATA%\pyRevit\Extensions`. If the app is already installed, also in a custom extension folder, it updates it there and keeps your schedules, a renamed tab and your own extra buttons. From 1.3 on you can also update with the **Updates** button.
 
-Without the exe: download the [source zip](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), unzip and run **cai-dat.bat** (this one replaces the whole extension folder). If that can't run either: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
+If the installer can't run: pyRevit tab > Settings > Custom Extension Directories > add the folder that contains `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Uninstall: double-click **go-cai-dat.bat** from the source zip (removes all schedules and the extension).
+Uninstall: double-click **Uninstall** in the `data` folder (removes all schedules and the extension).
 
 ### Usage
 1. Open the model, click **Set Timer** and pick a date and time (earlier than your arrival by the time the model takes to open).
 2. At the end of the day click **Sync & Sleep**, or sync, close Revit and put the PC to Sleep / Hibernate yourself. Don't Shut down, Sign out or Restart, or the schedule won't run on time.
 3. In the morning your models are open. PDF reports are saved in `Documents\Revit Auto Open - Bao cao`.
 
-Detailed guide: [HUONG-DAN.md](HUONG-DAN.md). Version history: [CHANGELOG.md](CHANGELOG.md).
+Detailed guide: [HUONG-DAN.md](docs/HUONG-DAN.md). Version history: [CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 
@@ -80,16 +81,16 @@ Dự án nặng có khi mở file mất cả tiếng. Revit Auto Open hẹn gi�
 ### Cài đặt
 Dùng [nút Download](#revit-auto-open) ở đầu trang. Bộ cài chép app vào `%APPDATA%\pyRevit\Extensions`. Nếu máy đã có app, kể cả ở thư mục extension riêng, bộ cài cập nhật ngay tại đó và giữ nguyên lịch hẹn, tab đã đổi tên và các nút riêng của bạn. Từ bản 1.3 cũng có thể cập nhật bằng nút **Updates**.
 
-Không dùng exe: tải [zip mã nguồn](https://github.com/khai65kdec-art/revit-auto-open/archive/refs/heads/main.zip), giải nén, chạy **cai-dat.bat** (cách này thay toàn bộ thư mục extension). Vẫn không chạy được: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
+Không chạy được file cài: tab pyRevit > Settings > Custom Extension Directories > thêm thư mục chứa `RevitAutoOpen.extension` > Save Settings and Reload.
 
-Gỡ: bấm đúp **go-cai-dat.bat** trong zip mã nguồn (xóa hết lịch hẹn và extension).
+Gỡ: bấm đúp **Uninstall** trong thư mục `data` (xóa hết lịch hẹn và extension).
 
 ### Cách dùng
 1. Mở file cần mở sẵn, bấm **Set Timer**, chọn ngày giờ (sớm hơn giờ bạn tới bằng thời gian mở file).
 2. Cuối ngày bấm **Sync & Sleep**, hoặc tự Sync, đóng Revit rồi cho máy Sleep / Hibernate. Đừng Shut down, Sign out hay Restart, vì như vậy lịch sẽ không chạy đúng giờ.
 3. Sáng tới, file đã mở sẵn. Báo cáo PDF nằm ở `Documents\Revit Auto Open - Bao cao`.
 
-Hướng dẫn chi tiết: [HUONG-DAN.md](HUONG-DAN.md). Các phiên bản: [CHANGELOG.md](CHANGELOG.md).
+Hướng dẫn chi tiết: [HUONG-DAN.md](docs/HUONG-DAN.md). Các phiên bản: [CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 

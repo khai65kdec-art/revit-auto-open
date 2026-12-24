@@ -1,0 +1,4 @@
+## 1.3
+- New button Updates: gets the latest version from GitHub.
+- The whole app is in English.
+- New single-color icons for Revit's light and dark themes.
