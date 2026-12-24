@@ -54,7 +54,7 @@ Uninstall: double-click **Uninstall** in the `data` folder (removes all schedule
 2. At the end of the day click **Sync & Sleep**, or sync, close Revit and put the PC to Sleep / Hibernate yourself. Don't Shut down, Sign out or Restart, or the schedule won't run on time.
 3. In the morning your models are open. PDF reports are saved in `Documents\Revit Auto Open - Bao cao`.
 
-Detailed guide: [HUONG-DAN.md](docs/HUONG-DAN.md). Version history: [CHANGELOG.md](docs/CHANGELOG.md).
+Quick guide: [HUONG-DAN.md](docs/HUONG-DAN.md). Version history: [CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 
@@ -90,7 +90,7 @@ Gỡ: bấm đúp **Uninstall** trong thư mục `data` (xóa hết lịch hẹn
 2. Cuối ngày bấm **Sync & Sleep**, hoặc tự Sync, đóng Revit rồi cho máy Sleep / Hibernate. Đừng Shut down, Sign out hay Restart, vì như vậy lịch sẽ không chạy đúng giờ.
 3. Sáng tới, file đã mở sẵn. Báo cáo PDF nằm ở `Documents\Revit Auto Open - Bao cao`.
 
-Hướng dẫn chi tiết: [HUONG-DAN.md](docs/HUONG-DAN.md). Các phiên bản: [CHANGELOG.md](docs/CHANGELOG.md).
+Hướng dẫn nhanh: [HUONG-DAN.md](docs/HUONG-DAN.md). Các phiên bản: [CHANGELOG.md](docs/CHANGELOG.md).
 
 ---
 
